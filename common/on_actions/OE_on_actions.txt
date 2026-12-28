@@ -1145,9 +1145,12 @@ on_actions = {
 					limit = {
 						check_variable = {THIS.index_eco < ROOT.index_eco}
 						NOT = {tag = XXX}
+						NOT = { has_country_flag = oefix_recent_eco_pressure }
 					}
 					random_list = {
 						1 = {
+							# At most one resource theft per victim every 180 days
+							set_country_flag = { flag = oefix_recent_eco_pressure days = 180 value = 1 }
 							country_event = dip.2		
 						}
 						99 = {}
