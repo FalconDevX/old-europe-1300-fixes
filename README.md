@@ -2,7 +2,7 @@
 
 A small submod for [Dikk Society: Old Europe 1300](https://steamcommunity.com/sharedfiles/filedetails/?id=3332176663) (Hearts of Iron IV 1.20). It targets problems players report most often in the Workshop comments.
 
-**Status: not yet tested in game.** The changes have only been checked statically (bracket balance, references, commands against the game's documentation).
+**Status: early test version.** Version 0.1 loads and starts a new game without script errors from the changed files. The effect of the changes over a longer game, and multiplayer, are not tested yet.
 
 ## Changes
 
@@ -18,6 +18,10 @@ Balance changes:
 
 - **Maintaining the economy** is halved by default. Set the game rule to *Full* for the original value.
 - **Economic pressure** (losing resources to neighbours) can hit a country at most once every 180 days.
+
+Portraits:
+
+- 30 rulers use historical paintings, miniatures, prints and sculptures instead of the generated portraits. Sources and licences are in [PORTRAITS.md](PORTRAITS.md).
 
 ## Known limits
 

@@ -9,7 +9,7 @@ rm -rf dist
 mkdir -p dist
 { cat descriptor.mod; printf 'path="mod/%s"\n' "$name"; } > "dist/$name.mod"
 git archive --format=zip --prefix="$name/" -o "dist/$name-$version.zip" HEAD \
-  common localisation descriptor.mod README.md
+  common gfx localisation descriptor.mod README.md PORTRAITS.md
 python -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1], "a", zipfile.ZIP_DEFLATED).write(sys.argv[2], sys.argv[3])' \
   "dist/$name-$version.zip" "dist/$name.mod" "$name.mod"
 echo "dist/$name-$version.zip"
