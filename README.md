@@ -27,10 +27,15 @@ Balance changes:
 
 ## Installation
 
-1. Subscribe to the main mod.
-2. Create `Documents/Paradox Interactive/Hearts of Iron IV/mod/old-europe-1300-fixes.mod` with the contents of `descriptor.mod` plus a line with the path to this folder, for example `path="C:/Users/you/old-europe-1300-fixes"`.
-3. In the launcher, make a playset with the main mod and this one below it.
-4. Start a new game.
+1. Subscribe to the [main mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3332176663).
+2. Download the ZIP from [Releases](https://github.com/FalconDevX/old-europe-1300-fixes/releases) (`old-europe-1300-fixes-<version>.zip`, not "Source code").
+3. Unpack it into `Documents/Paradox Interactive/Hearts of Iron IV/mod`. That folder should now contain `old-europe-1300-fixes.mod` and the `old-europe-1300-fixes` folder.
+4. In the launcher, make a playset with the main mod and this one below it.
+5. Start a new game.
+
+For multiplayer, everyone needs the same ZIP, the same game version and the same playset.
+
+To build the ZIP yourself, run `sh build.sh`.
 
 ## Credits
 
