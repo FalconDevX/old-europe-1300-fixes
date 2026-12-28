@@ -732,8 +732,9 @@ on_actions = {
 							check_variable = { A2 < 15 }
 							check_variable = { A3 < 15 }
 							check_variable = { A4 < 15 }
-							has_idea = bankruptcy_status_has
 						}
+						# Bankruptcy is already counted in the block above
+						NOT = { has_idea = bankruptcy_status_has }
 					}
 
 					add_to_variable = {
@@ -743,19 +744,33 @@ on_actions = {
 
 				else_if = {
 					limit = {
-						AND = {
+						# One generous budget is enough, as in the original Old Europe 1300
+						OR = {
 							check_variable = { A > 80 }
 							check_variable = { A2 > 80 }
 							check_variable = { A3 > 80 }
 							check_variable = { A4 > 80 }
-							NOT = {
-								has_idea = bankruptcy_status_has
-							}
 						}
+						NOT = { has_idea = bankruptcy_status_has }
 					}
 
 					add_to_variable = {
 						nedovol_valuess = -1
+					}
+				}
+
+				# Slow recovery (about 10 per month) when nothing is causing discontent
+				else_if = {
+					limit = {
+						NOT = { has_idea = bankruptcy_status_has }
+						NOT = { check_variable = { warust_value > 70 } }
+						check_variable = { nedovol_valuess > 0 }
+					}
+					random_list = {
+						33 = {
+							add_to_variable = { nedovol_valuess = -1 }
+						}
+						67 = {}
 					}
 				}
 
