@@ -1,0 +1,66 @@
+objectTypes = {
+	pdxmesh = {
+		name = "oefix_wagon_covered_mesh"
+		file = "gfx/models/units/oefix_wagons/oefix_wagon_covered.mesh"
+		animation = { id = "idle" type = "oefix_wagon_walk_animation" }
+		animation = { id = "move" type = "oefix_wagon_walk_animation" }
+
+		meshsettings = {
+			name = "oefix_wagon_Shape"
+			index = 0
+			texture_diffuse = "oefix_wagon_diffuse.dds"
+			texture_normal = "oefix_wagon_normal.dds"
+			texture_specular = "oefix_wagon_specular.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 1
+	}
+	pdxmesh = {
+		name = "oefix_wagon_barrels_mesh"
+		file = "gfx/models/units/oefix_wagons/oefix_wagon_barrels.mesh"
+		animation = { id = "idle" type = "oefix_wagon_walk_animation" }
+		animation = { id = "move" type = "oefix_wagon_walk_animation" }
+
+		meshsettings = {
+			name = "oefix_wagon_Shape"
+			index = 0
+			texture_diffuse = "oefix_wagon_diffuse.dds"
+			texture_normal = "oefix_wagon_normal.dds"
+			texture_specular = "oefix_wagon_specular.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 1
+	}
+	pdxmesh = {
+		name = "oefix_wagon_hay_mesh"
+		file = "gfx/models/units/oefix_wagons/oefix_wagon_hay.mesh"
+		animation = { id = "idle" type = "oefix_wagon_walk_animation" }
+		animation = { id = "move" type = "oefix_wagon_walk_animation" }
+
+		meshsettings = {
+			name = "oefix_wagon_Shape"
+			index = 0
+			texture_diffuse = "oefix_wagon_diffuse.dds"
+			texture_normal = "oefix_wagon_normal.dds"
+			texture_specular = "oefix_wagon_specular.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 1
+	}
+	pdxmesh = {
+		name = "oefix_wagon_sacks_mesh"
+		file = "gfx/models/units/oefix_wagons/oefix_wagon_sacks.mesh"
+		animation = { id = "idle" type = "oefix_wagon_walk_animation" }
+		animation = { id = "move" type = "oefix_wagon_walk_animation" }
+
+		meshsettings = {
+			name = "oefix_wagon_Shape"
+			index = 0
+			texture_diffuse = "oefix_wagon_diffuse.dds"
+			texture_normal = "oefix_wagon_normal.dds"
+			texture_specular = "oefix_wagon_specular.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 1
+	}
+}

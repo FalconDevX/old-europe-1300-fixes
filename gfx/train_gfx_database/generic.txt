@@ -1,0 +1,72 @@
+# Old Europe 1300 - Fixes: horse-drawn wagons instead of trains
+
+wagon_data = {
+	entity = oefix_wagon_covered_entity
+	scale = 0.55
+	rotation = 90
+	shift = { 0.0 0.6 0.0 }
+	length = 2.6
+}
+
+wagon_data = {
+	entity = oefix_wagon_barrels_entity
+	scale = 0.55
+	rotation = 90
+	shift = { 0.0 0.6 0.0 }
+	length = 2.6
+}
+
+wagon_data = {
+	entity = oefix_wagon_hay_entity
+	scale = 0.55
+	rotation = 90
+	shift = { 0.0 0.6 0.0 }
+	length = 2.6
+}
+
+wagon_data = {
+	entity = oefix_wagon_sacks_entity
+	scale = 0.55
+	rotation = 90
+	shift = { 0.0 0.6 0.0 }
+	length = 2.6
+}
+
+default = {
+	train_equipment_1 = {
+		wagon_0 = oefix_wagon_covered_entity
+		wagon_1 = oefix_wagon_barrels_entity
+		wagon_2 = oefix_wagon_hay_entity
+		wagon_last = oefix_wagon_sacks_entity
+		wagons = {
+			oefix_wagon_covered_entity
+			oefix_wagon_barrels_entity
+			oefix_wagon_hay_entity
+			oefix_wagon_sacks_entity
+		}
+	}
+	train_equipment_2 = {
+		wagon_0 = oefix_wagon_barrels_entity
+		wagon_1 = oefix_wagon_sacks_entity
+		wagon_2 = oefix_wagon_covered_entity
+		wagon_last = oefix_wagon_hay_entity
+		wagons = {
+			oefix_wagon_covered_entity
+			oefix_wagon_barrels_entity
+			oefix_wagon_hay_entity
+			oefix_wagon_sacks_entity
+		}
+	}
+	train_equipment_3 = {
+		wagon_0 = oefix_wagon_covered_entity
+		wagon_1 = oefix_wagon_covered_entity
+		wagon_2 = oefix_wagon_barrels_entity
+		wagon_last = oefix_wagon_covered_entity
+		wagons = {
+			oefix_wagon_covered_entity
+			oefix_wagon_barrels_entity
+			oefix_wagon_hay_entity
+			oefix_wagon_sacks_entity
+		}
+	}
+}
