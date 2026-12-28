@@ -1,0 +1,6381 @@
+focus_tree = {
+	id = ilkhanate_focus
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = HUL
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	continuous_focus_position = { x = 500 y = 100 }
+
+	shared_focus = XXX_colonization_1
+	
+##########################################################
+
+	focus = {
+		id = HUL_1
+		icon = GFX_goal_flagsold
+		cost = 5
+		
+		available_if_capitulated = yes
+		available = {
+			is_puppet = no
+			has_war_with = EGY
+		}
+
+		mutually_exclusive = { focus = HUL_2 }
+		x = 24
+		y = 1
+
+		bypass = {
+			NOT = { has_war_with = EGY }
+		}
+
+		completion_reward = {
+			add_political_power = 300
+			white_peace = EGY
+			CIL = { white_peace = EGY }
+			EGY = {
+				transfer_state = 675
+				transfer_state = 680
+				transfer_state = 677
+			}
+			675 = { add_core_of = EGY }
+			680 = { add_core_of = EGY }
+			677 = { add_core_of = EGY }
+		}
+	}
+
+	focus = {
+		id = HUL_2
+		icon = GFX_goal_vosstan
+		cost = 5
+
+		available_if_capitulated = yes
+		available = {
+			is_puppet = no
+			has_war_with = EGY
+		}
+
+		x = 4
+		y = 0
+		relative_position_id = HUL_1
+		mutually_exclusive = { focus = HUL_1 }
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 10000
+				producer = HUL
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_3
+		icon = GFX_focus_famine
+		cost = 5
+
+		prerequisite = { focus = HUL_1 focus = HUL_2 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_1
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_consumer_goods_factor value = -0.10  tooltip = consumer_goods_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_stability_factor value = 0.05  tooltip = stability_factor_tt }
+
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = HUL_1
+					}
+					country_event = { id = ilkhanate.1 days = 5 }
+				}				
+			}
+
+		}
+	}
+
+	focus = {
+		id = HUL_4
+		icon = GFX_GRE_Seljuks
+		cost = 7.2
+
+		prerequisite = { focus = HUL_3 }
+		x = -6
+		y = 1
+		relative_position_id = HUL_3
+		mutually_exclusive = { focus = HUL_5 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.10  tooltip = army_org_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_5
+		icon = GFX_focus_qajar_dynasty
+		cost = 5
+
+		prerequisite = { focus = HUL_3 }
+		x = 6
+		y = 1
+		relative_position_id = HUL_3
+		mutually_exclusive = { focus = HUL_4 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_war_with = EGY }
+					white_peace = EGY
+					CIL = { white_peace = EGY }
+					EGY = {
+						transfer_state = 675
+						transfer_state = 680
+						transfer_state = 677
+					}
+					675 = { add_core_of = EGY }
+					680 = { add_core_of = EGY }
+					677 = { add_core_of = EGY }				
+				}
+				if = {
+					limit = { has_full_control_of_state = 353 }
+					353 = { add_core_of = HSN }
+					HSN = { transfer_state = 353 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 350 }
+					350 = { add_core_of = HSN }
+					HSN = { transfer_state = 350 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 352 }
+					352 = { add_core_of = HSN }
+					HSN = { transfer_state = 352 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 231 }
+					231 = { add_core_of = ARL }
+					ARL = { transfer_state = 231 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 230 }
+					230 = { add_core_of = ARL }
+					ARL = { transfer_state = 230 }
+				}			
+				if = {
+					limit = { has_full_control_of_state = 229 }
+					229 = { add_core_of = ARL }
+					ARL = { transfer_state = 229 }
+				}		
+				if = {
+					limit = { has_full_control_of_state = 676 }
+					676 = { add_core_of = JAL }
+					JAL = { transfer_state = 676 }
+				}	
+				if = {
+					limit = { has_full_control_of_state = 291 }
+					291 = { add_core_of = JAL }
+					JAL = { transfer_state = 291 }
+				}			
+				if = {
+					limit = { has_full_control_of_state = 656 }
+					656 = { add_core_of = JAL }
+					JAL = { transfer_state = 656 }
+				}				
+				if = {
+					limit = { has_full_control_of_state = 475 }
+					475 = { add_core_of = JAL }
+					JAL = { transfer_state = 475 }
+				}			
+				if = {
+					limit = { has_full_control_of_state = 680 }
+					680 = { add_core_of = JAL }
+					JAL = { transfer_state = 680 }
+				}			
+				if = {
+					limit = { has_full_control_of_state = 677 }
+					677 = { add_core_of = JAL }
+					JAL = { transfer_state = 677 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 584 }
+					584 = { add_core_of = CHO }
+					CHO = { transfer_state = 584 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 267 }
+					267 = { add_core_of = MUZ }
+					MUZ = { transfer_state = 267 }
+				}
+				if = {
+					limit = { has_full_control_of_state = 415 }
+					415 = { add_core_of = MUZ }
+					MUZ = { transfer_state = 415 }
+				}	
+				if = {
+					limit = { has_full_control_of_state = 444 }
+					444 = { add_core_of = DEL }
+					DEL = { transfer_state = 444 }
+				}						
+			}	
+			country_event = { id = ilkhanate.3 }						
+		}
+	}
+
+	focus = {
+		id = HUL_6
+		icon = GFX_focus_Newspaper_Tax
+		cost = 7.2
+
+		prerequisite = { focus = HUL_4 focus = HUL_5 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_3
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_efficiency_gain_factor value = 0.10  tooltip = production_factory_efficiency_gain_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_max_efficiency_factor value = 0.10  tooltip = production_factory_max_efficiency_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_7
+		icon = GFX_goal_government_icon
+		cost = 5
+
+		prerequisite = { focus = HUL_4 }
+		x = -6
+		y = 1
+		relative_position_id = HUL_4
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = TUR_imperial_centralization
+		}
+	}
+
+	focus = {
+		id = HUL_8
+		icon = GFX_goal_monmon
+		cost = 14.4
+
+		prerequisite = { focus = HUL_7 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_7
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = economy_laws_acceptable
+				}
+				add_political_power = 150
+			}
+			else = {
+				add_ideas = economy_laws_acceptable				
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_9
+		icon = GFX_goal_goldmon
+		cost = 14.4
+
+		prerequisite = { focus = HUL_7 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_7
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = monet2
+		}
+	}
+
+	focus = {
+		id = HUL_10
+		icon = GFX_focus_hol_abandon_the_gold_standard
+		cost = 14.4
+
+		prerequisite = { focus = HUL_7 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_7
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 1.00  tooltip = political_power_factor_tt}
+		}
+	}
+
+	focus = {
+		id = HUL_11
+		icon = GFX_focus_adapt_new_doctrines
+		cost = 5
+
+		prerequisite = { focus = HUL_8 }
+		prerequisite = { focus = HUL_9 }
+		prerequisite = { focus = HUL_10 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_7
+
+		available_if_capitulated = yes
+		completion_reward = {
+			676 = { add_core_of = JAL }
+			291 = { add_core_of = JAL }
+			421 = { add_core_of = JAL }
+			417 = { add_core_of = JAL }
+			419 = { add_core_of = CHO }
+			420 = { add_core_of = CHO }
+			266 = { add_core_of = CHO }
+			411 = { add_core_of = MUZ }
+			413 = { add_core_of = MUZ }
+			418 = { add_core_of = MUZ }
+			414 = { add_core_of = MUZ }
+			412 = { add_core_of = MUZ }
+				
+			HUL = {
+				random_list = {
+					80 = {}
+					20 = {
+						JAL = {
+							transfer_state = 676
+							transfer_state = 291
+							transfer_state = 421
+							transfer_state = 417
+						}
+					}
+				}
+				random_list = {
+					80 = {}
+					20 = {
+						CHO = {
+							transfer_state = 419
+							transfer_state = 420
+							transfer_state = 266
+						}
+					}
+				}
+				random_list = {
+					80 = {}
+					20 = {
+						MUZ = {
+							transfer_state = 411
+							transfer_state = 413
+							transfer_state = 418
+							transfer_state = 414
+							transfer_state = 412
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_12
+		icon = GFX_r56_goal_generic_supremacy_of_will
+		cost = 10
+
+		prerequisite = { focus = HUL_11 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_11
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_tradition_1 }
+				add_ideas = idea_tradition_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_tradition_2 }
+				add_ideas = idea_tradition_3
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_3 }
+				add_ideas = idea_tradition_4
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_4 }
+				add_ideas = idea_tradition_5
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_5 }
+				add_ideas = idea_tradition_6
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_6 }
+				add_ideas = idea_tradition_7
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_7 }
+				add_ideas = idea_tradition_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_13
+		icon = GFX_r56_goal_generic_deals
+		cost = 10
+
+		prerequisite = { focus = HUL_11 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_11
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_banking_1 }
+				add_ideas = idea_banking_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_banking_2 }
+				add_ideas = idea_banking_3
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_3 }
+				add_ideas = idea_banking_4
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_4 }
+				add_ideas = idea_banking_5
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_5 }
+				add_ideas = idea_banking_6
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_6 }
+				add_ideas = idea_banking_7
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_7 }
+				add_ideas = idea_banking_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_14
+		icon = GFX_goal_khan_helmet
+		cost = 7.2
+
+		prerequisite = { focus = HUL_12 }
+		prerequisite = { focus = HUL_13 }
+		x = -5
+		y = 2
+		relative_position_id = HUL_11
+		mutually_exclusive = { focus = HUL_53 }
+
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 2
+				any_neighbor_country = {
+					is_major = yes
+					has_government = communism
+				}
+			}
+			modifier = {
+				factor = 0
+				AND = {
+					is_historical_focus_on = yes
+					NOT = {
+						has_government = communism
+					}
+				}
+			}
+		}
+		
+		completion_reward = {
+			add_timed_idea = {
+				idea = internationalism
+				days = 720
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_15
+		icon = GFX_tur_medrese
+		cost = 10
+
+		available = { has_full_control_of_state = 420 }
+
+		prerequisite = { focus = HUL_14 }
+		x = -6
+		y = 1
+		relative_position_id = HUL_14
+		mutually_exclusive = { focus = HUL_16 focus = HUL_17 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			set_capital = { state = 420 }
+			420 = {
+				set_state_name = "Sultania" 
+				add_manpower = 75000				
+				add_building_construction = {
+					type = dvorets
+					level = 1
+					instant_build = yes
+				}	
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_16
+		icon = GFX_goal_PER_garshasps
+		cost = 10
+
+		prerequisite = { focus = HUL_14 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_14
+		mutually_exclusive = { focus = HUL_15 focus = HUL_17 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			kill_country_leader = yes
+			create_country_leader = {
+				name = "Oljeytu Sultan"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Oljeytu_Sultan.dds"
+				expire = "1965.1.1"
+				ideology = monarchical_oligarchy
+				traits = { }
+			}
+			create_country_leader = {
+				name = "Oljeytu Sultan"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Oljeytu_Sultan.dds"
+				expire = "1965.1.1"
+				ideology = decentralized_tribalism
+				traits = { }
+			}
+			create_country_leader = {
+				name = "Oljeytu Sultan"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Oljeytu_Sultan.dds"
+				expire = "1965.1.1"
+				ideology = totalistic_sovereignty
+				traits = { }
+			}
+			create_country_leader = {
+				name = "Oljeytu Sultan"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Oljeytu_Sultan.dds"
+				expire = "1965.1.1"
+				ideology = traditional_lawism
+				traits = { }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_17
+		icon = GFX_focus_divide_africa
+		cost = 7.2
+
+		available = { communism > 0.5 }
+
+		prerequisite = { focus = HUL_14 }
+		x = 6
+		y = 1
+		relative_position_id = HUL_14
+		mutually_exclusive = { focus = HUL_15 focus = HUL_16 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_country_leader_trait = ambitious
+		}
+	}
+
+	focus = {
+		id = HUL_18
+		icon = GFX_goal_generic_construct_infrastructure_dikk
+		cost = 10
+
+		available = { has_full_control_of_state = 420 }
+
+		prerequisite = { focus = HUL_15 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_15
+
+		available_if_capitulated = yes
+		completion_reward = {
+			420 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_19
+		icon = GFX_new_industry_focus
+		cost = 10
+
+		available = { has_full_control_of_state = 420 }
+
+		prerequisite = { focus = HUL_15 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_15
+
+		available_if_capitulated = yes
+		completion_reward = {
+			420 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_20
+		icon = GFX_generic_anvil
+		cost = 10
+
+		available = { has_full_control_of_state = 420 }
+
+		prerequisite = { focus = HUL_15 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_15
+
+		available_if_capitulated = yes
+		completion_reward = {
+			420 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_21
+		icon = GFX_Focus_Rapid_Industrial_Growth
+		cost = 10
+
+		prerequisite = { focus = HUL_18 }
+		prerequisite = { focus = HUL_19 }
+		prerequisite = { focus = HUL_20 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_19
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }		
+		}
+	}
+
+	focus = {
+		id = HUL_22
+		icon = GFX_goal_goldmon
+		cost = 10
+
+		prerequisite = { focus = HUL_21 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_21
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 200
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.20  tooltip = political_power_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_23
+		icon = GFX_Focus_Request_Money
+		cost = 5
+
+		available = {
+			any_owned_state = {
+				any_neighbor_state = {
+					is_owned_by = TPZ
+				}
+			}
+		}
+
+		prerequisite = { focus = HUL_22 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_22
+
+		bypass = {
+			NOT = { country_exists = TPZ }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			TPZ = { country_event = { id = ilkhanate.2 }}
+		}
+	}
+
+	focus = {
+		id = HUL_24
+		icon = GFX_Focus_Request_Money
+		cost = 5
+
+		available = {
+			any_owned_state = {
+				any_neighbor_state = {
+					is_owned_by = JNK
+				}
+			}
+		}
+
+		prerequisite = { focus = HUL_22 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_22
+
+		bypass = {
+			NOT = { country_exists = JNK }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			JNK = { country_event = { id = ilkhanate.2 }}
+		}
+	}
+
+	focus = {
+		id = HUL_25
+		icon = GFX_Focus_Request_Money
+		cost = 5
+
+		available = {
+			any_owned_state = {
+				any_neighbor_state = {
+					is_owned_by = GEO
+				}
+			}
+		}
+
+		prerequisite = { focus = HUL_22 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_22
+
+		bypass = {
+			NOT = { country_exists = GEO }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			GEO = { country_event = { id = ilkhanate.2 }}
+		}
+	}
+
+	focus = {
+		id = HUL_26
+		icon = GFX_focus_jap_cavalry
+		cost = 10
+
+		prerequisite = { focus = HUL_16 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_16
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_country_leader_trait = mongol_general
+		}
+	}
+
+	focus = {
+		id = HUL_27
+		icon = GFX_MON_Statue_of_the_Khan
+		cost = 7.2
+
+		prerequisite = { focus = HUL_16 focus = HUL_17 }
+		x = 3
+		y = 1
+		relative_position_id = HUL_16
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = tip26
+		}
+	}
+
+	focus = {
+		id = HUL_28
+		icon = GFX_focus_MOR_sideline_abid_al_bukhari
+		cost = 10
+
+		available = { has_country_leader = { character = HUL_Gazan_Khan ruling_only = yes } }
+
+		prerequisite = { focus = HUL_17 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_17
+
+		available_if_capitulated = yes
+		completion_reward = {
+			HUL_Gazan_Khan = {
+				add_unit_leader_trait = organizer
+				add_skill_level = 1				
+				add_attack = 1		
+				add_planning = 1
+			}					
+		}
+	}
+
+	focus = {
+		id = HUL_29
+		icon = GFX_focus_Monarchy_Usurp_Throne
+		cost = 10
+
+		prerequisite = { focus = HUL_27 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_27
+
+		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = TUR_imperial_centralization
+				add_idea = KRR_non_sovereign_monarchy	
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_30
+		icon = GFX_goal_strely
+		cost = 10
+
+		prerequisite = { focus = HUL_29 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_29
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { 
+					has_idea = centr1
+				}
+				add_ideas = centr2
+			}			
+			else_if = {
+				limit = { 
+					has_idea = centr2
+				}
+				add_ideas = centr3
+			}
+			else_if = {
+				limit = { 
+					has_idea = centr3
+				}
+				add_ideas = centr4
+			}
+			else_if = {
+				limit = { 
+					has_idea = centr4
+				}
+				add_ideas = centr5
+			}		
+			else = { add_political_power = 850}					
+		}
+	}
+
+	focus = {
+		id = HUL_31
+		icon = GFX_goal_zakons
+		cost = 10
+
+		prerequisite = { focus = HUL_29 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_29
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = pop_laws1
+				}
+				add_ideas = { pop_laws2 }
+			}
+			else_if = {
+				limit = {
+					has_idea = pop_laws2
+				}
+				add_ideas = { pop_laws3 }
+			}
+			else_if = {
+				limit = {
+					has_idea = pop_laws3
+				}
+				add_ideas = { pop_laws4}
+			}											
+			else = { add_political_power = 450 }
+		}
+	}
+
+	focus = {
+		id = HUL_32
+		icon = GFX_BLD_New_Diplomacy_Protocols
+		cost = 10
+
+		prerequisite = { focus = HUL_29 }
+		x = 1
+		y = 2
+		relative_position_id = HUL_29
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_consumer_goods_factor value = -0.10  tooltip = consumer_goods_factor_tt }			
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_recruitable_population_factor value = 0.05  tooltip = recruitable_population_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_33
+		icon = GFX_generic_conspiracy_dagger
+		cost = 10
+
+		available = {
+			OR = {
+				country_exists = JAL
+				country_exists = CHO
+				country_exists = MUZ
+			}
+		}
+
+		prerequisite = { focus = HUL_22 focus = HUL_30 }
+		x = -4
+		y = 1
+		relative_position_id = HUL_30
+
+		bypass = {
+			NOT = { country_exists = JAL }
+			NOT = { country_exists = CHO }
+			NOT = { country_exists = MUZ }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = military_youth_focus
+			add_to_variable = {adm_limit = 10}
+			custom_effect_tooltip = adm_limit_10
+		}
+	}
+
+	focus = {
+		id = HUL_34
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = JAL }
+
+		prerequisite = { focus = HUL_33 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_33
+
+		bypass = {
+			NOT = { country_exists = JAL }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = JAL
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }				
+		}
+	}
+
+	focus = {
+		id = HUL_35
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = CHO }
+
+		prerequisite = { focus = HUL_33 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_33
+
+		bypass = {
+			NOT = { country_exists = CHO }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = CHO
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }				
+		}
+	}
+
+	focus = {
+		id = HUL_36
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = MUZ }
+
+		prerequisite = { focus = HUL_33 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_33
+
+		bypass = {
+			NOT = { country_exists = MUZ }
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = MUZ
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }				
+		}
+	}
+
+	focus = {
+		id = HUL_37
+		icon = GFX_Focus_Guerilla_War
+		cost = 5
+
+		prerequisite = { focus = HUL_26 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_26
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = { ideology = communism popularity = 0.1 }
+			add_ideas = KRR_improved_cavalry
+		}
+	}
+
+	focus = {
+		id = HUL_38
+		icon = GFX_goal_cavaleria
+		cost = 5
+
+		prerequisite = { focus = HUL_37 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_37
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.2
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_39
+		icon = GFX_goal_cavaleria
+		cost = 5
+
+		prerequisite = { focus = HUL_37 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_37
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.2
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_40
+		icon = GFX_ILH_army_effort
+		cost = 10
+
+		prerequisite = { focus = HUL_8 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_8
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.10  tooltip = army_org_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.10  tooltip = army_morale_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_41
+		icon = GFX_GRE_the_citizen_soldier
+		cost = 10
+
+		prerequisite = { focus = HUL_10 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_10
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.075  tooltip = army_attack_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.075  tooltip = army_defence_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_42
+		icon = GFX_ILH_army_effort
+		cost = 10
+
+		prerequisite = { focus = HUL_40 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_40
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.10  tooltip = army_org_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.10  tooltip = army_morale_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_43
+		icon = GFX_GRE_the_citizen_soldier
+		cost = 10
+
+		prerequisite = { focus = HUL_41 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_41
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.075  tooltip = army_attack_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.075  tooltip = army_defence_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_44
+		icon = GFX_goal_generic_axis_build_infantry
+		cost = 5
+
+		prerequisite = { focus = HUL_28 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_28
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_bonus
+				bonus = 1.3
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_45
+		icon = GFX_goal_generic_axis_build_infantry
+		cost = 5
+
+		prerequisite = { focus = HUL_44 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_44
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_bonus
+				bonus = 1.3
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_46
+		icon = GFX_government_companies
+		cost = 10
+
+		prerequisite = { focus = HUL_28 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_28
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_efficiency_gain_factor value = 0.10  tooltip = production_factory_efficiency_gain_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_max_efficiency_factor value = 0.10  tooltip = production_factory_max_efficiency_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_47
+		icon = GFX_r56_goal_generic_supremacy_of_will
+		cost = 10
+
+		prerequisite = { focus = HUL_45 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_45
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_tradition_1 }
+				add_ideas = idea_tradition_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_tradition_2 }
+				add_ideas = idea_tradition_3
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_3 }
+				add_ideas = idea_tradition_4
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_4 }
+				add_ideas = idea_tradition_5
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_5 }
+				add_ideas = idea_tradition_6
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_6 }
+				add_ideas = idea_tradition_7
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_7 }
+				add_ideas = idea_tradition_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_48
+		icon = GFX_brk_focus_council_of_warriors
+		cost = 10
+
+		prerequisite = { focus = HUL_45 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_45
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = ENG_great_battle_plan_idea
+		}
+	}
+
+	focus = {
+		id = HUL_49
+		icon = GFX_r56_goal_generic_deals
+		cost = 10
+
+		prerequisite = { focus = HUL_45 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_45
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_banking_1 }
+				add_ideas = idea_banking_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_banking_2 }
+				add_ideas = idea_banking_3
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_3 }
+				add_ideas = idea_banking_4
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_4 }
+				add_ideas = idea_banking_5
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_5 }
+				add_ideas = idea_banking_6
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_6 }
+				add_ideas = idea_banking_7
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_7 }
+				add_ideas = idea_banking_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_50
+		icon = GFX_goal_Knight2
+		cost = 5
+
+		prerequisite = { focus = HUL_48 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_48
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = barack_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { barack > 0 }
+					}
+				}
+			}
+		}		
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { barack > 0 }
+				}					
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = barack level = 1 instant_build = yes }
+			}
+		}
+	}	
+
+	focus = {
+		id = HUL_51
+		icon = GFX_goal_Knight2
+		cost = 5
+
+		prerequisite = { focus = HUL_48 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_48
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = barack_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { barack > 0 }
+					}
+				}
+			}
+		}		
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { barack > 0 }
+				}					
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = barack level = 1 instant_build = yes }
+			}
+		}
+	}	
+
+	focus = {
+		id = HUL_52
+		icon = GFX_egyptian_self_dependence
+		cost = 10
+
+		prerequisite = { focus = HUL_48 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_48
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = VEN_supply_investment
+		}
+	}
+
+	focus = {
+		id = HUL_53
+		icon = GFX_goal_iran_queen_crown
+		cost = 7.2
+
+		prerequisite = { focus = HUL_12 }
+		prerequisite = { focus = HUL_13 }
+		x = 5
+		y = 2
+		relative_position_id = HUL_11
+		mutually_exclusive = { focus = HUL_14 }
+
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 2
+				any_neighbor_country = {
+					is_major = yes
+					has_government = fascism
+				}
+			}
+			modifier = {
+				factor = 0
+				AND = {
+					is_historical_focus_on = yes
+					NOT = {
+						has_government = fascism
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = nationalism
+				days = 720
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_54A
+		icon = GFX_GFX_GRE_the_royal_regime
+		cost = 10
+
+		prerequisite = { focus = HUL_53 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_53
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = KIE_absolutist_state
+		}
+	}
+
+	focus = {
+		id = HUL_54B
+		icon = GFX_goal_PER_rostam
+		cost = 10
+
+		prerequisite = { focus = HUL_54A }
+		x = 6
+		y = 1
+		relative_position_id = HUL_54A
+
+		available_if_capitulated = yes
+		completion_reward = {
+			kill_country_leader = yes
+			set_cosmetic_tag = FORM_SASSANID
+			create_country_leader = {
+				name = "Javad Mahdavi"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Javad_Mahdavi.dds"
+				expire = "1965.1.1"
+				ideology = feudal_neutralism
+			}
+			create_country_leader = {
+				name = "Javad Mahdavi"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Javad_Mahdavi.dds"
+				expire = "1965.1.1"
+				ideology = decentralized_tribalism
+			}
+			create_country_leader = {
+				name = "Javad Mahdavi"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Javad_Mahdavi.dds"
+				expire = "1965.1.1"
+				ideology = traditional_lawism
+			}
+			create_country_leader = {
+				name = "Javad Mahdavi"
+				desc = ""
+				picture = "gfx/leaders/HUL_Hulaguid/HUL_Javad_Mahdavi.dds"
+				expire = "1965.1.1"
+				ideology = totalistic_sovereignty
+			}
+			set_politics = { ruling_party = fascism }
+			add_ideas = ideol2
+			add_ideas = culture_iranian
+			news_event = { id = news.1048 }
+		}
+	}
+
+	focus = {
+		id = HUL_55
+		icon = GFX_CZE_KSC_HUS_education_reform
+		cost = 10
+
+		prerequisite = { focus = HUL_54B }
+		x = -4
+		y = 1
+		relative_position_id = HUL_54B
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 300
+			add_ideas = GRE_control_of_the_monetary_system
+		}
+	}
+
+	focus = {
+		id = HUL_56
+		icon = GFX_goal_swords
+		cost = 10
+
+		prerequisite = { focus = HUL_55 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_55
+
+		available_if_capitulated = yes
+		ai_will_do = { factor = 2 }
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = production_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = arms_factory
+						size < 2
+						include_locked = yes
+					}
+				}
+			}
+		}
+
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+		
+		completion_reward = {
+			add_ideas = { LIT_attack_idea }
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_57
+		icon = GFX_focus_hol_abandon_the_gold_standard
+		cost = 10
+
+		prerequisite = { focus = HUL_55 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_55
+
+		available_if_capitulated = yes
+		ai_will_do = { factor = 2 }
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = yes
+					}
+				}
+			}
+		}
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+		
+		completion_reward = {
+			add_ideas = MSK_subsidies_artisans
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_58
+		icon = GFX_GFX_GRE_maintaining_army_readiness
+		cost = 10
+
+		prerequisite = { focus = HUL_55 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_55
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { 
+					OR = { 
+						has_idea = centr4
+						has_idea = centr5
+					}
+				}
+				add_political_power = 600
+			}
+			else = { add_ideas = centr4 }
+		}
+	}
+
+	focus = {
+		id = HUL_59
+		icon = GFX_focus_YUC_Language
+		cost = 10
+
+		available = { 
+			NOT = { has_completed_focus = HUL_124 }
+			NOT = { has_completed_focus = HUL_126 }
+		}
+
+		prerequisite = { focus = HUL_54B }
+		x = 0
+		y = 1
+		relative_position_id = HUL_54B
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = zoroastrianism
+		}
+	}
+
+	focus = {
+		id = HUL_60
+		icon = GFX_goal_PER_persian_immortals
+		cost = 10
+
+		prerequisite = { focus = HUL_59 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_59
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 120
+			add_ideas = GRE_veterans_in_army
+			add_to_variable = {adm_limit = 15}
+			custom_effect_tooltip = adm_limit_15
+		}
+	}
+
+	focus = {
+		id = HUL_61
+		icon = GFX_r56_goal_generic_supremacy_of_will
+		cost = 10
+
+		prerequisite = { focus = HUL_60 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_60
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_tradition_1 }
+				add_ideas = idea_tradition_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_tradition_2 }
+				add_ideas = idea_tradition_3
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_3 }
+				add_ideas = idea_tradition_4
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_4 }
+				add_ideas = idea_tradition_5
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_5 }
+				add_ideas = idea_tradition_6
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_6 }
+				add_ideas = idea_tradition_7
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_7 }
+				add_ideas = idea_tradition_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_62
+		icon = GFX_r56_goal_generic_deals
+		cost = 10
+
+		prerequisite = { focus = HUL_60 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_60
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_banking_1 }
+				add_ideas = idea_banking_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_banking_2 }
+				add_ideas = idea_banking_3
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_3 }
+				add_ideas = idea_banking_4
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_4 }
+				add_ideas = idea_banking_5
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_5 }
+				add_ideas = idea_banking_6
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_6 }
+				add_ideas = idea_banking_7
+			}
+			else_if = {
+				limit = { has_idea = idea_banking_7 }
+				add_ideas = idea_banking_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_63
+		icon = GFX_generic_soldier_rearmament
+		cost = 7.2
+
+		prerequisite = { focus = HUL_61 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_61
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = 50000
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.025  tooltip = army_morale_factor_tt}
+		}
+	}
+
+	focus = {
+		id = HUL_64
+		icon = GFX_generic_soldier_rearmament
+		cost = 7.2
+
+		prerequisite = { focus = HUL_61 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_61
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = 50000
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.025  tooltip = army_morale_factor_tt}
+		}
+	}
+
+	focus = {
+		id = HUL_65
+		icon = GFX_generic_sword_arrow_and_shield
+		cost = 7.2
+
+		prerequisite = { focus = HUL_62 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_62
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 5000
+				producer = HUL
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.025  tooltip = army_morale_factor_tt}		
+		}
+	}
+
+	focus = {
+		id = HUL_66
+		icon = GFX_generic_sword_arrow_and_shield
+		cost = 7.2
+
+		prerequisite = { focus = HUL_62 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_62
+
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 5000
+				producer = HUL
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.025  tooltip = army_morale_factor_tt}		
+		}
+	}
+
+	focus = {
+		id = HUL_67
+		icon = GFX_generic_cut_the_spending_to_minimum
+		cost = 14.4
+
+		prerequisite = { focus = HUL_63 }
+		prerequisite = { focus = HUL_64 }
+		prerequisite = { focus = HUL_65 }
+		prerequisite = { focus = HUL_66 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_60
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = administration_upgrade_tt
+
+			if = {
+				limit = { has_idea = idea_administration_1 }
+				add_ideas = idea_administration_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_administration_2 }
+				add_ideas = idea_administration_3
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_3 }
+				add_ideas = idea_administration_4
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_4 }
+				add_ideas = idea_administration_5
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_5 }
+				add_ideas = idea_administration_6
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_6 }
+				add_ideas = idea_administration_7
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_7 }
+				add_ideas = idea_administration_8
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_8 }
+				add_ideas = idea_administration_9
+			}																
+			else_if = {
+				limit = { has_idea = idea_administration_9 }
+				add_ideas = idea_administration_10
+			}																
+			else_if = {
+				limit = { has_idea = idea_administration_10 }
+				add_ideas = idea_administration_11
+			}				
+			else = { add_political_power = 600 }					
+		}
+	}
+
+	focus = {
+		id = HUL_68
+		icon = GFX_goal_PER_navy_alt
+		cost = 10
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		prerequisite = { focus = HUL_54B }
+		x = 4
+		y = 1
+		relative_position_id = HUL_54B
+
+		complete_tooltip = {
+			navy_experience = 25
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+		}
+		
+		completion_reward = {
+			navy_experience = 25
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							dockyard > 0
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+				any_owned_state = { is_coastal = yes }
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = dockyard
+						level = 3
+						instant_build = yes
+					}
+				}
+				set_country_flag = naval_effort_built
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = naval_effort_built }
+					any_owned_state = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 4
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = {
+						type = dockyard
+						level = 5
+						instant_build = yes
+					}
+				}
+				set_country_flag = naval_effort_built
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = naval_effort_built }
+					NOT = {
+						any_owned_state = {
+							free_building_slots = {
+								building = dockyard
+								size > 4
+								include_locked = yes
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						free_building_slots = {
+							building = dockyard
+							size > 4
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = {
+						type = dockyard
+						level = 5
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_69
+		icon = GFX_goal_generic_navy_battleship
+		cost = 7.2
+
+		prerequisite = { focus = HUL_68 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_68
+
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+		
+		completion_reward = {
+			add_tech_bonus = {
+				name = cr_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = cl_tech
+				category = ca_tech
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_70
+		icon = GFX_goal_generic_navy_submarine
+		cost = 7.2
+
+		prerequisite = { focus = HUL_68 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_68
+
+		available_if_capitulated = yes	
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = dd_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = dd_tech
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_71
+		icon = GFX_goal_PER_persian_gulf_operation
+		cost = 7.2
+
+		prerequisite = { focus = HUL_69 }
+		prerequisite = { focus = HUL_70 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_68
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = HUL_ancient_fleet
+		}
+	}
+
+	focus = {
+		id = HUL_72
+		icon = GFX_focus_Government_Reform_2_blue
+		cost = 7.2
+
+		prerequisite = { focus = HUL_6 }
+		x = -3
+		y = 1
+		relative_position_id = HUL_6
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = construction_tech_bonus
+				bonus = 1.2
+				uses = 1
+				category = construction_tech
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_73
+		icon = GFX_focus_Reform_Government
+		cost = 7.2
+
+		prerequisite = { focus = HUL_6 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_6
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1.2
+				uses = 1
+				category = industry
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_74
+		icon = GFX_focus_Government_Reform_2
+		cost = 7.2
+
+		prerequisite = { focus = HUL_6 }
+		x = 3
+		y = 1
+		relative_position_id = HUL_6
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = electronics_bonus
+				bonus = 1.2
+				uses = 1
+				category = electronics
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_75
+		icon = GFX_generic_3pc
+		cost = 10
+
+		prerequisite = { focus = HUL_72 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_72
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_manpower = 75000
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_76
+		icon = GFX_generic_3pc
+		cost = 10
+
+		prerequisite = { focus = HUL_72 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_72
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_manpower = 75000
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_77
+		icon = GFX_new_industry_focus
+		cost = 10
+
+		prerequisite = { focus = HUL_75 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_75
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}		
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}		
+		}
+	}
+
+	focus = {
+		id = HUL_78
+		icon = GFX_new_industry_focus
+		cost = 10
+
+		prerequisite = { focus = HUL_76 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_76
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}		
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}		
+		}
+	}
+
+	focus = {
+		id = HUL_79
+		icon = GFX_generic_organisation_of_national_industry
+		cost = 10
+
+		prerequisite = { focus = HUL_77 }
+		prerequisite = { focus = HUL_78 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_72
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = plavil
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_80
+		icon = GFX_focus_planing_indust
+		cost = 10
+
+		prerequisite = { focus = HUL_73 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_73
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = product_plus3
+			add_to_variable = {
+				product_masters_value = 100
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_consumer_goods_factor value = -0.10  tooltip = consumer_goods_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_stability_factor value = 0.05  tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_81
+		icon = GFX_focus_planing_indust
+		cost = 10
+
+		prerequisite = { focus = HUL_80 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_80
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = product_plus3
+			add_to_variable = {
+				product_masters_value = 100
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_consumer_goods_factor value = -0.10  tooltip = consumer_goods_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_stability_factor value = 0.05  tooltip = stability_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_82
+		icon = GFX_generic_organisation_of_national_industry
+		cost = 10
+
+		prerequisite = { focus = HUL_81 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_81
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = plavil
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_83
+		icon = GFX_generic_3pc
+		cost = 10
+
+		prerequisite = { focus = HUL_74 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_74
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_manpower = 75000
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_84
+		icon = GFX_generic_3pc
+		cost = 10
+
+		prerequisite = { focus = HUL_74 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_74
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_manpower = 75000
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_85
+		icon = GFX_UKR_donbass_industry
+		cost = 10
+
+		prerequisite = { focus = HUL_83 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_83
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}		
+		}
+	}
+
+	focus = {
+		id = HUL_86
+		icon = GFX_UKR_donbass_industry
+		cost = 10
+
+		prerequisite = { focus = HUL_84 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_84
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.05  tooltip = political_power_factor_tt }
+		
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}			
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}		
+		}
+	}
+
+	focus = {
+		id = HUL_87
+		icon = GFX_generic_organisation_of_national_industry
+		cost = 10
+
+		prerequisite = { focus = HUL_85 }
+		prerequisite = { focus = HUL_86 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_74
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = {
+					type = plavil
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.30  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.05  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.05  tooltip = industrial_capacity_dockyard_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_88
+		icon = GFX_focus_OTT_free_market
+		cost = 10
+
+		prerequisite = { focus = HUL_79 }
+		prerequisite = { focus = HUL_82 }
+		prerequisite = { focus = HUL_87 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_82
+
+		available_if_capitulated = yes
+		completion_reward = {
+			unlock_decision_category_tooltip = HUL_mining_decisions
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_efficiency_gain_factor value = 0.10  tooltip = production_factory_efficiency_gain_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_max_efficiency_factor value = 0.10  tooltip = production_factory_max_efficiency_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_89
+		icon = GFX_r56_goal_generic_crisis
+		cost = 7.2
+
+		available = { has_manpower > 30000 }
+
+		prerequisite = { focus = HUL_4 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_4
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = -30000
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_growth value = -0.10  tooltip = resistance_growth_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_target value = -0.15  tooltip = resistance_target_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_compliance_growth value = 0.10  tooltip = compliance_growth_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_90
+		icon = GFX_r56_goal_generic_crisis
+		cost = 7.2
+
+		available = { has_manpower > 35000 }
+
+		prerequisite = { focus = HUL_89 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_89
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = -35000
+			
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_growth value = -0.15  tooltip = resistance_growth_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_target value = -0.15  tooltip = resistance_target_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_compliance_growth value = 0.10  tooltip = compliance_growth_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_91
+		icon = GFX_goal_PER_our_ancient_iran_wish
+		cost = 7.2
+
+		prerequisite = { focus = HUL_5 }
+		x = 6
+		y = 1
+		relative_position_id = HUL_5
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.10  tooltip = army_org_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_92
+		icon = GFX_focus_jap_centralized_state
+		cost = 10
+
+		available = { has_full_control_of_state = 266 }
+
+		prerequisite = { focus = HUL_91 }
+		x = -4
+		y = 1
+		relative_position_id = HUL_91
+
+		available_if_capitulated = yes
+		completion_reward = {
+			set_capital = { state = 266 }
+			266 = {
+				add_manpower = 75000				
+				add_building_construction = {
+					type = dvorets
+					level = 1
+					instant_build = yes
+				}	
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_93
+		icon = GFX_goal_generic_soldiers_marching
+		cost = 7.2
+
+		prerequisite = { focus = HUL_91 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_91
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.05  tooltip = army_org_factor_tt }	
+
+			add_corps_commander_role = {
+				character = HUL_Vistahm_Mehran
+				traits = { }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Sasan_Mehrdad
+				traits = { }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 1
+			}	
+			add_corps_commander_role = {
+				character = HUL_Rostam_Mehrdad
+				traits = { }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 2
+			}				
+			add_corps_commander_role = {
+				character = HUL_Iraj_Karen
+				traits = { }
+				skill = 1					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Bahram_Farrokhzad
+				traits = { trait_reckless }
+				skill = 1					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Papak_Farrokhzad
+				traits = { old_guard }
+				skill = 2				
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 2
+			}				
+		}
+	}
+
+	focus = {
+		id = HUL_94
+		icon = GFX_fast_industrialization
+		cost = 10
+
+		prerequisite = { focus = HUL_91 }
+		x = 4
+		y = 1
+		relative_position_id = HUL_91
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_efficiency_gain_factor value = 0.10  tooltip = production_factory_efficiency_gain_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_production_factory_max_efficiency_factor value = 0.10  tooltip = production_factory_max_efficiency_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_95
+		icon = GFX_AFG_ottoman_ex_caucasus_war
+		cost = 7.2
+
+		prerequisite = { focus = HUL_92 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_92
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.05  tooltip = army_defence_factor_tt }	
+
+			HUL_Anushirvan_Hamadani = {
+				add_corps_commander_role = {
+					traits = { brilliant_strategist infantry_officer }
+					attack_skill = 2
+					defense_skill = 1
+					planning_skill = 1
+					logistics_skill = 2
+					skill = 2
+				}		
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_96
+		icon = GFX_AFG_ottoman_ex_caucasus_war
+		cost = 7.2
+
+		prerequisite = { focus = HUL_92 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_92
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.05  tooltip = army_attack_factor_tt }	
+
+			add_field_marshal_role = {
+				character = HUL_Shahin_Hamadani
+				traits = { armor_officer inspirational_leader }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_97
+		icon = GFX_EF_focus_Funding_churches
+		cost = 10
+
+		available = { has_full_control_of_state = 266 }
+
+		prerequisite = { focus = HUL_95 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_95
+
+		available_if_capitulated = yes
+		completion_reward = {
+			266 = {
+				add_manpower = 100000
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_98
+		icon = GFX_EF_focus_Funding_churches
+		cost = 10
+
+		available = { has_full_control_of_state = 266 }
+
+		prerequisite = { focus = HUL_96 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_96
+
+		available_if_capitulated = yes
+		completion_reward = {
+			266 = {
+				add_manpower = 100000
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_99
+		icon = GFX_zbr_adler_evropa_nujdaetsya_v_nas
+		cost = 7.2
+
+		prerequisite = { focus = HUL_97 }
+		prerequisite = { focus = HUL_98 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_92
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.05  tooltip = army_org_factor_tt }	
+			
+			add_corps_commander_role = {
+				character = HUL_Pir_Husayn_Tabrizi
+				traits = { imperial_guard old_guard }
+				skill = 2					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Fakhr_Isfahani
+				traits = { imperial_guard old_guard }
+				skill = 2				
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 2
+			}				
+			add_corps_commander_role = {
+				character = HUL_Shapur_Farrokhzad
+				traits = { imperial_guard old_guard }
+				skill = 2					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 2
+			}	
+			add_corps_commander_role = {
+				character = HUL_Rostam_Suren
+				traits = { imperial_guard }
+				skill = 1					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 2
+			}				
+			add_corps_commander_role = {
+				character = HUL_Shapur_Pirooz
+				traits = { imperial_guard }
+				skill = 1					
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Esfandiyar_Mehrdad
+				traits = { imperial_guard }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Bijan_Ardashir
+				traits = { imperial_guard }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}				
+			add_corps_commander_role = {
+				character = HUL_Ardashir_Mehran
+				traits = { imperial_guard }
+				skill = 1					
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 2
+			}				
+		}
+	}
+
+	focus = {
+		id = HUL_100
+		icon = GFX_AFG_ottoman_ex_brains_refuge
+		cost = 7.2
+
+		prerequisite = { focus = HUL_94 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_94
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = HUL_124
+				}
+				custom_effect_tooltip = HUL_modify_influence_of_islam_by
+				add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_infrastructure_factor value = 0.05  tooltip = production_speed_infrastructure_factor_tt }	
+				add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_industrial_complex_factor value = 0.05  tooltip = production_speed_industrial_complex_factor_tt }				
+			}
+
+			add_corps_commander_role = {
+				character = HUL_Mahmud_Kermani
+				traits = { career_officer politically_connected }
+				skill = 2					
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+			}	
+		}
+	}
+
+	focus = {
+		id = HUL_101
+		icon = GFX_AFG_ottoman_ex_brains_refuge
+		cost = 7.2
+
+		prerequisite = { focus = HUL_94 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_94
+
+		available_if_capitulated = yes
+		completion_reward = {		
+			if = {
+				limit = {
+					has_completed_focus = HUL_124
+				}
+				custom_effect_tooltip = HUL_modify_influence_of_islam_by
+				add_to_variable = { var = HUL_influence_of_islam_modifier_research_speed_factor value = 0.05  tooltip = research_speed_factor_tt }		
+			}
+
+			add_corps_commander_role = {
+				character = HUL_Mehrdad_Gurgani
+				traits = { career_officer politically_connected inflexible_strategist }
+				skill = 2					
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 2
+			}	
+		}
+	}
+
+	focus = {
+		id = HUL_102
+		icon = GFX_IRI_Immunity_For_All_Nobles
+		cost = 10
+
+		prerequisite = { focus = HUL_100 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_100
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.025  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.025  tooltip = industrial_capacity_dockyard_tt }	
+
+			add_field_marshal_role = {
+				character = HUL_Amir_Rustam_Shah
+				traits = { politically_connected war_hero }
+				skill = 2					
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}	
+		}
+	}
+
+	focus = {
+		id = HUL_103
+		icon = GFX_IRI_Immunity_For_All_Nobles
+		cost = 10
+
+		prerequisite = { focus = HUL_101 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_101
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.025  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.025  tooltip = industrial_capacity_dockyard_tt }	
+
+			add_field_marshal_role = {
+				character = HUL_Amir_Kaykhusraw
+				traits = { politically_connected fast_planner }
+				skill = 3					
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}	
+		}
+	}
+
+	focus = {
+		id = HUL_104
+		icon = GFX_focus_fra_fascist_threat
+		cost = 7.2
+
+		prerequisite = { focus = HUL_102 }
+		prerequisite = { focus = HUL_103 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_94
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by	
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.05  tooltip = army_defence_factor_tt }			
+			add_ideas = CHI_efficient_weapon_production
+		}
+	}
+
+	focus = {
+		id = HUL_105
+		icon = GFX_generic_conspiracy_dagger
+		cost = 7.2
+
+		prerequisite = { focus = HUL_93 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_93
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = military_youth_focus
+		}
+	}
+
+	focus = {
+		id = HUL_106
+		icon = GFX_focus_AFG_quami
+		cost = 7.2
+
+		prerequisite = { focus = HUL_105 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_105
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_land_reinforce_rate value = 0.05  tooltip = land_reinforce_rate_tt }	
+
+			add_field_marshal_role = {
+				character = HUL_Masud_Shah_Inju
+				traits = { }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			add_field_marshal_role = {
+				character = HUL_Hasan_Buzurg
+				traits = { }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_107
+		icon = GFX_goal_Knight2
+		cost = 10
+
+		prerequisite = { focus = HUL_106 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_106
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = barack_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { barack > 0 }
+					}
+				}
+			}
+		}		
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			custom_effect_tooltip = HUL_modify_persian_unity_by	
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.05  tooltip = army_morale_factor_tt }	
+
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { barack > 0 }
+				}					
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = barack level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_108
+		icon = GFX_goal_Knight2
+		cost = 10
+
+		prerequisite = { focus = HUL_106 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_106
+
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = barack_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { barack > 0 }
+					}
+				}
+			}
+		}		
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			custom_effect_tooltip = HUL_modify_persian_unity_by	
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.05  tooltip = army_morale_factor_tt }	
+
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { barack > 0 }
+				}					
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = barack level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_109
+		icon = GFX_IRI_Sunday_Provocation
+		cost = 10
+
+		prerequisite = { focus = HUL_99 }
+		prerequisite = { focus = HUL_104 }
+		prerequisite = { focus = HUL_107 }
+		prerequisite = { focus = HUL_108 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_106
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.10  tooltip = army_morale_factor_tt }				
+			
+			if = {
+				limit = {
+					has_political_power > 1000
+					has_idea = HUL_mongol_persian_conflict
+				}
+				add_political_power = -1000
+				remove_ideas = HUL_mongol_persian_conflict
+				country_event = { id = ilkhanate.4 }	
+			}
+			else_if = {
+				limit = {
+					has_political_power < 1000
+					has_idea = HUL_mongol_persian_conflict				
+				}
+				country_event = { id = ilkhanate.5 }	
+			}
+			else = {
+				country_event = { id = ilkhanate.6 }
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_110
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = JAL }
+
+		prerequisite = { focus = HUL_109 }
+		x = -3
+		y = 1
+		relative_position_id = HUL_109
+
+		bypass = {
+			has_full_control_of_state = 676
+			has_full_control_of_state = 291
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = JAL
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.02  tooltip = army_defence_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_111
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = ARL }
+
+		prerequisite = { focus = HUL_109 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_109
+
+		bypass = {
+			has_full_control_of_state = 229
+			has_full_control_of_state = 230
+			has_full_control_of_state = 231
+		}
+
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = ARL
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.02  tooltip = army_defence_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_112
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = CHO }
+
+		prerequisite = { focus = HUL_109 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_109
+
+		bypass = {
+			has_full_control_of_state = 584
+		}
+		
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = CHO
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.02  tooltip = army_defence_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_113
+		icon = GFX_goal_generic_major_war
+		cost = 5
+
+		available = { country_exists = MUZ }
+
+		prerequisite = { focus = HUL_109 }
+		x = 3
+		y = 1
+		relative_position_id = HUL_109
+
+		bypass = {
+			has_full_control_of_state = 415
+			has_full_control_of_state = 267
+		}
+		
+		available_if_capitulated = yes
+		completion_reward = {
+			create_wargoal = {
+				type = annex_everything
+				target = MUZ
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.02  tooltip = army_attack_factor_tt }		
+			add_to_variable = { var = HUL_persian_unity_modifier_army_defence_factor value = 0.02  tooltip = army_defence_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_114
+		icon = GFX_Focus_Catholic_Monestery
+		cost = 10
+
+		available = {
+			has_full_control_of_state = 676
+			has_full_control_of_state = 291
+		}
+
+		prerequisite = { focus = HUL_110 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_110
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.01  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.01  tooltip = industrial_capacity_dockyard_tt }			
+
+			add_corps_commander_role = {
+				character = HUL_Sharaf_Muzaffar
+				traits = { brilliant_strategist trait_cautious }
+				skill = 3					
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_115
+		icon = GFX_Focus_Catholic_Monestery
+		cost = 10
+
+		available = {
+			has_full_control_of_state = 229
+			has_full_control_of_state = 230
+			has_full_control_of_state = 231			
+		}
+
+		prerequisite = { focus = HUL_111 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_111
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.01  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.01  tooltip = industrial_capacity_dockyard_tt }			
+
+			add_corps_commander_role = {
+				character = HUL_Sharaf_Shirazi
+				traits = { skilled_staffer urban_assault_specialist }
+				skill = 3					
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_116
+		icon = GFX_Focus_Catholic_Monestery
+		cost = 10
+
+		available = {
+			has_full_control_of_state = 584			
+		}
+
+		prerequisite = { focus = HUL_112 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_112
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.01  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.01  tooltip = industrial_capacity_dockyard_tt }			
+
+			add_corps_commander_role = {
+				character = HUL_Ardashir_Kermani.dds
+				traits = { cavalry_leader adaptable }
+				skill = 3					
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_117
+		icon = GFX_Focus_Catholic_Monestery
+		cost = 10
+
+		available = {
+			has_full_control_of_state = 415
+			has_full_control_of_state = 267			
+		}
+
+		prerequisite = { focus = HUL_113 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_113
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_economic_development_by
+		  	add_to_variable = { var = HUL_economic_development_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_factory value = 0.01  tooltip = industrial_capacity_factory_tt }
+		  	add_to_variable = { var = HUL_economic_development_modifier_industrial_capacity_dockyard value = 0.01  tooltip = industrial_capacity_dockyard_tt }			
+
+			add_corps_commander_role = {
+				character = HUL_Bozorgmehr_Farrokh
+				traits = { harsh_leader trickster }
+				skill = 3				
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_118
+		icon = GFX_generic_annex_country_2
+		cost = 5
+
+		prerequisite = { focus = HUL_114 }
+		prerequisite = { focus = HUL_115 }
+		prerequisite = { focus = HUL_116 }
+		prerequisite = { focus = HUL_117 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_109
+
+		available_if_capitulated = yes
+		completion_reward = {
+			444 = {
+				owner = {
+					country_event = {
+						id = ilkhanate.7
+						days = 1
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_119
+		icon = GFX_generic_annex_country_2
+		cost = 5
+
+		available = {
+			OR = {
+				WHO = { has_full_control_of_state = 585 }
+				WHO = { has_full_control_of_state = 587 }
+				WHO = { has_full_control_of_state = 1014 }
+			}
+		}
+
+		prerequisite = { focus = HUL_118 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_118
+
+		available_if_capitulated = yes
+		completion_reward = {
+			WHO = {
+				country_event = {
+					id = ilkhanate.8
+					days = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_120
+		icon = GFX_generic_annex_country_2
+		cost = 5
+
+		prerequisite = { focus = HUL_118 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_118
+
+		available_if_capitulated = yes
+		completion_reward = {
+			KWZ = {
+				country_event = {
+					id = ilkhanate.9
+					days = 1
+				}
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_121
+		icon = GFX_focus_kaaba
+		cost = 10
+
+		available = { 
+			has_completed_focus = HUL_124 
+			has_full_control_of_state = 679
+		}
+
+		prerequisite = { focus = HUL_118 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_118
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_org_factor value = 0.10  tooltip = army_org_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_army_morale_factor value = 0.10  tooltip = army_morale_factor_tt }	
+			add_to_variable = { var = HUL_persian_unity_modifier_recruitable_population_factor value = 0.025  tooltip = recruitable_population_factor_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_122
+		icon = GFX_r56_goal_generic_centralize_power
+		cost = 6
+
+		prerequisite = { focus = HUL_121 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_121
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_country_leader_trait = SAU_caliph_of_all_muslims
+		}
+	}
+
+	focus = {
+		id = HUL_123
+		icon = GFX_economic_miracle_of_middle_east
+		cost = 5
+
+		x = 33
+		y = 0
+		relative_position_id = HUL_1
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = HUL_124
+		icon = GFX_focus_BBR_law_of_allah
+		cost = 7.2
+
+		available = { NOT = { has_completed_focus = HUL_59 }}
+		ai_will_do = { base = 50 }
+
+		prerequisite = { focus = HUL_123 }
+		x = -7
+		y = 1
+		relative_position_id = HUL_123
+		mutually_exclusive = { focus = HUL_125 focus = HUL_126 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+		  	add_to_variable = { var = HUL_influence_of_islam_modifier_political_power_factor value = 0.10  tooltip = political_power_factor_tt }
+		}
+	}
+
+	focus = {
+		id = HUL_125
+		icon = GFX_goal_PER_fravashi
+		cost = 5
+		available = { has_completed_focus = HUL_59 }
+
+		prerequisite = { focus = HUL_123 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_123
+		mutually_exclusive = { focus = HUL_124 focus = HUL_126 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			remove_dynamic_modifier = { modifier = HUL_influence_of_islam }
+		}
+	}
+
+	focus = {
+		id = HUL_126
+		icon = GFX_focus_OTT_not_just_junta
+		cost = 5
+
+		available = { NOT = { has_completed_focus = HUL_59 }}
+
+		prerequisite = { focus = HUL_123 }
+		x = 8
+		y = 1
+		relative_position_id = HUL_123
+		mutually_exclusive = { focus = HUL_124 focus = HUL_125 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			remove_dynamic_modifier = { modifier = HUL_influence_of_islam }
+		}
+	}
+
+	focus = {
+		id = HUL_127
+		icon = GFX_focus_Government_Reform_Administration
+		cost = 7.2
+
+		prerequisite = { focus = HUL_124 }
+		x = -3
+		y = 1
+		relative_position_id = HUL_124
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_research_speed_factor value = 0.05  tooltip = research_speed_factor_tt }			
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_infrastructure_factor value = 0.05  tooltip = production_speed_infrastructure_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_128
+		icon = GFX_focus_GRE_Capitalize_on_the_Foreign_Industries
+		cost = 7.2
+
+		prerequisite = { focus = HUL_124 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_124
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_research_speed_factor value = 0.05  tooltip = research_speed_factor_tt }			
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_industrial_complex_factor value = 0.05  tooltip = production_speed_industrial_complex_factor_tt }			
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_money_town_factor value = 0.05  tooltip = production_speed_money_town_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_129
+		icon = GFX_focus_basic_working_regulation
+		cost = 7.2
+
+		prerequisite = { focus = HUL_124 }
+		x = 3
+		y = 1
+		relative_position_id = HUL_124
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_research_speed_factor value = 0.05  tooltip = research_speed_factor_tt }			
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_arms_factory_factor value = 0.05  tooltip = production_speed_arms_factory_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_130
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 7.2
+
+		prerequisite = { focus = HUL_127 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_127
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 0
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_infrastructure_factor value = 0.10  tooltip = production_speed_infrastructure_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_131
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 7.2
+
+		prerequisite = { focus = HUL_130 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_130
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 0
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_infrastructure_factor value = 0.10  tooltip = production_speed_infrastructure_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_132
+		icon = GFX_goal_generic_construct_infrastructure
+		cost = 7.2
+
+		prerequisite = { focus = HUL_131 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_131
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = infrastructure_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = infrastructure
+						size < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = infrastructure
+										size > 0
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_infrastructure_factor value = 0.10  tooltip = production_speed_infrastructure_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_133
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_129 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_129
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = production_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = arms_factory
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_arms_factory_factor value = 0.10  tooltip = production_speed_arms_factory_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_134
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_133 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_133
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = production_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = arms_factory
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_arms_factory_factor value = 0.10  tooltip = production_speed_arms_factory_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_135
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_134 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_134
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = production_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = arms_factory
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_arms_factory_factor value = 0.10  tooltip = production_speed_arms_factory_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_136
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_128 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_128
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_industrial_complex_factor value = 0.10  tooltip = production_speed_industrial_complex_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_137
+		icon = GFX_goal_hramik
+		cost = 7.2
+
+		prerequisite = { focus = HUL_128 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_128
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = money_town_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { money_town > 0 }
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { money_town > 0 }
+				}						
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = money_town
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_money_town_factor value = 0.10  tooltip = production_speed_money_town_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_138
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_136 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_136
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_industrial_complex_factor value = 0.10  tooltip = production_speed_industrial_complex_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_139
+		icon = GFX_goal_hramik
+		cost = 7.2
+
+		prerequisite = { focus = HUL_137 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_137
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = money_town_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { money_town > 0 }
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { money_town > 0 }
+				}						
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = money_town
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_money_town_factor value = 0.10  tooltip = production_speed_money_town_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_140
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 7.2
+
+		prerequisite = { focus = HUL_138 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_138
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = construction_effort_tt
+				all_owned_state = {
+					free_building_slots = {
+						building = industrial_complex
+						size < 1
+						include_locked = yes
+					}					
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_industrial_complex_factor value = 0.10  tooltip = production_speed_industrial_complex_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_141
+		icon = GFX_goal_hramik
+		cost = 7.2
+
+		prerequisite = { focus = HUL_139 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_139
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = money_town_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { money_town > 0 }
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { money_town > 0 }
+				}						
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = money_town
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_money_town_factor value = 0.10  tooltip = production_speed_money_town_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_142
+		icon = GFX_focus_CEA_islamic_clergy
+		cost = 7.2
+
+		prerequisite = { focus = HUL_132 }
+		prerequisite = { focus = HUL_135 }
+		prerequisite = { focus = HUL_140 }
+		prerequisite = { focus = HUL_141 }
+		x = 0
+		y = 4
+		relative_position_id = HUL_128
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+		  	add_to_variable = { var = HUL_influence_of_islam_modifier_political_power_factor value = 0.40  tooltip = political_power_factor_tt }
+		  	add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_money_town_factor value = 0.05  tooltip = production_speed_money_town_factor_tt }
+		
+			custom_effect_tooltip = sos_duh15
+			add_to_variable = {
+				soslovia_duh = 15
+			}
+			clamp_variable = {
+				var = soslovia_duh
+				min = 0
+				max = 100
+			}		
+		}
+	}
+
+	focus = {
+		id = HUL_143
+		icon = GFX_focus_OTT_ease_religion
+		cost = 10
+
+		prerequisite = { focus = HUL_142 }
+		x = -2
+		y = 1
+		relative_position_id = HUL_142
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment amount = 8 }
+			add_tech_bonus = { name = train_tech category = train_tech uses = 1 bonus = 1 }
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_supply_node_factor value = 0.20  tooltip = production_speed_supply_node_factor_tt }		
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_rail_way_factor value = 0.20  tooltip = production_speed_rail_way_factor_tt }		
+		}
+	}
+
+	focus = {
+		id = HUL_144
+		icon = GFX_focus_OTT_ease_religion
+		cost = 10
+
+		prerequisite = { focus = HUL_142 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_142
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment amount = 8 }
+			add_tech_bonus = { name = train_tech category = train_tech uses = 1 bonus = 1 }
+
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_supply_node_factor value = 0.20  tooltip = production_speed_supply_node_factor_tt }		
+			add_to_variable = { var = HUL_influence_of_islam_modifier_production_speed_rail_way_factor value = 0.20  tooltip = production_speed_rail_way_factor_tt }		
+		}
+	}
+
+	focus = {
+		id = HUL_145
+		icon = GFX_r56_goal_PAL_congress_of_educated_muslims
+		cost = 10
+
+		prerequisite = { focus = HUL_142 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_142
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_research_slot = 1
+			custom_effect_tooltip = HUL_modify_influence_of_islam_by
+			add_to_variable = { var = HUL_influence_of_islam_modifier_research_speed_factor value = 0.10  tooltip = research_speed_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_146
+		icon = GFX_generic_1fm
+		cost = 10
+
+		prerequisite = { focus = HUL_5 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_5
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_growth value = -0.25  tooltip = resistance_growth_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_resistance_target value = -0.30  tooltip = resistance_target_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_compliance_growth value = 0.20  tooltip = compliance_growth_tt }	
+		}
+	}
+
+	focus = {
+		id = HUL_147
+		icon = GFX_goal_islamic_government
+		cost = 10
+
+		prerequisite = { focus = HUL_145 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_145
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_building_construction = { type = arms_factory level = 1 }
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_building_construction = { type = arms_factory level = 1 }
+				add_extra_state_shared_building_slots = 1
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_recruitable_population_factor value = 0.025  tooltip = recruitable_population_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_148
+		icon = GFX_goal_islamic_government
+		cost = 10
+
+		prerequisite = { focus = HUL_145 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_145
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_building_construction = { type = arms_factory level = 1 }
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+				}
+				add_building_construction = { type = arms_factory level = 1 }
+				add_extra_state_shared_building_slots = 1
+			}
+
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_recruitable_population_factor value = 0.025  tooltip = recruitable_population_factor_tt }		
+		}
+	}
+
+	focus = {
+		id = HUL_149
+		icon = GFX_r56_goal_AFG_ministry_of_propagation
+		cost = 10
+
+		prerequisite = { focus = HUL_145 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_145
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_islam_ummah_of_the_faithful
+		}
+	}
+
+	focus = {
+		id = HUL_150
+		icon = GFX_r56_goal_PAL_sharia
+		cost = 10
+
+		prerequisite = { focus = HUL_149 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_149
+
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = HUL_modify_persian_unity_by
+			add_to_variable = { var = HUL_persian_unity_modifier_army_attack_factor value = 0.05  tooltip = army_attack_factor_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_land_reinforce_rate value = 0.10  tooltip = land_reinforce_rate_tt }			
+			add_to_variable = { var = HUL_persian_unity_modifier_training_time_factor value = -0.20  tooltip = training_time_factor_tt }			
+		}
+	}
+
+	focus = {
+		id = HUL_151
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_125 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_125
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_152
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_125 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_125
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_153
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_151 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_151
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_154
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_152 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_152
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_155
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_153 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_153
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_156
+		icon = GFX_goal_tomb_of_ferdowsi
+		cost = 10
+
+		prerequisite = { focus = HUL_154 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_154
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_manpower = 30000				
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}						
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_157
+		icon = GFX_CZE_KARL_curia_sacra
+		cost = 10
+
+		prerequisite = { focus = HUL_155 }
+		prerequisite = { focus = HUL_156 }
+		x = 0
+		y = 4
+		relative_position_id = HUL_125
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = HUL_sacred_fire
+		}
+	}
+
+	focus = {
+		id = HUL_158
+		icon = GFX_focus_HON_Education_Research
+		cost = 10
+
+		prerequisite = { focus = HUL_157 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_157
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = HUL_159
+		icon = GFX_goal_PER_nowruz
+		cost = 10
+
+		prerequisite = { focus = HUL_158 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_158
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = HUL_legacy_of_ahura_mazda
+		}
+	}
+
+	focus = {
+		id = HUL_160
+		icon = GFX_goal_xri1
+		cost = 5
+
+		prerequisite = { focus = HUL_126 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_126
+		mutually_exclusive = { focus = HUL_161 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = HUL_161
+		icon = GFX_goal_vostok1
+		cost = 5
+
+		prerequisite = { focus = HUL_126 }
+		x = 12
+		y = 1
+		relative_position_id = HUL_126
+		mutually_exclusive = { focus = HUL_160 }
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = HUL_162
+		icon = GFX_goal_catholic
+		cost = 10
+
+		available = { any_neighbor_country = { has_idea = catholic }}	
+
+		prerequisite = { focus = HUL_160 }
+		x = -3
+		y = 1
+		relative_position_id = HUL_160
+		mutually_exclusive = { focus = HUL_163 focus = HUL_164 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = catholic }}
+				add_ideas = catholic
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_163
+		icon = GFX_goal_orthodox
+		cost = 10
+	
+		available = { any_neighbor_country = { has_idea = orthodox }}	
+
+		prerequisite = { focus = HUL_160 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_160
+		mutually_exclusive = { focus = HUL_162 focus = HUL_164 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = orthodox }}
+				add_ideas = orthodox
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_164
+		icon = GFX_goal_miafizit
+		cost = 10
+		
+		available = { any_neighbor_country = { has_idea = miaphysite }}	
+
+		prerequisite = { focus = HUL_160 }
+		x = 3
+		y = 1
+		relative_position_id = HUL_160
+		mutually_exclusive = { focus = HUL_162 focus = HUL_163 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = miaphysite }}
+				add_ideas = miaphysite
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_165
+		icon = GFX_r56_goal_generic_church_economy
+		cost = 10
+
+		prerequisite = { focus = HUL_162 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_162
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_166
+		icon = GFX_r56_goal_generic_church_economy
+		cost = 10
+
+		prerequisite = { focus = HUL_162 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_162
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_167
+		icon = GFX_Focus_Church_Donation
+		cost = 10
+
+		prerequisite = { focus = HUL_165 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_165
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = product_plus2
+			add_to_variable = {
+				product_masters_value = 50
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_168
+		icon = GFX_Focus_Church_Donation
+		cost = 10
+
+		prerequisite = { focus = HUL_166 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_166
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			custom_effect_tooltip = product_plus2
+			add_to_variable = {
+				product_masters_value = 50
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_169
+		icon = GFX_goal_generic_army_artillery
+		cost = 10
+
+		prerequisite = { focus = HUL_167 }
+		prerequisite = { focus = HUL_168 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_162
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 2.0
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_170
+		icon = GFX_CZE_legitimize_The_king
+		cost = 10
+
+		prerequisite = { focus = HUL_169 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_169
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			add_ideas = AUS_papal_support
+		}
+	}	
+
+	focus = {
+		id = HUL_171
+		icon = GFX_EQA_goal_basic_communities
+		cost = 10
+
+		prerequisite = { focus = HUL_169 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_169
+
+		available_if_capitulated = yes
+		completion_reward = {	
+			add_ideas = AUS_theocratic_influence
+		}
+	}
+
+	focus = {
+		id = HUL_172
+		icon = GFX_focus_generic_strike_at_democracy1
+		cost = 10
+
+		prerequisite = { focus = HUL_169 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_169
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = BRN_deus_vult
+		}
+	}
+
+	focus = {
+		id = HUL_173
+		icon = GFX_HEA_focus_cleric_generals
+		cost = 10
+
+		prerequisite = { focus = HUL_163 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_163
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_miaphysite_enduring_sacred_tradition
+		}
+	}
+
+	focus = {
+		id = HUL_174
+		icon = GFX_generic_tribes_of_wolin
+		cost = 10
+
+		prerequisite = { focus = HUL_173 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_173
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_artillery_bonus
+				bonus = 1.5
+				uses = 2
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_175
+		icon = GFX_EQA_goal_basic_communities
+		cost = 10
+
+		prerequisite = { focus = HUL_174 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_174
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_manpower = 50000
+			if = {
+				limit = { 
+					has_idea = centr1
+				}
+				add_ideas = centr2
+			}			
+			else_if = {
+				limit = { 
+					has_idea = centr2
+				}
+				add_ideas = centr3
+			}
+			else_if = {
+				limit = { 
+					has_idea = centr3
+				}
+				add_ideas = centr4
+			}
+			else_if = {
+				limit = { 
+					has_idea = centr4
+				}
+				add_ideas = centr5
+			}		
+			else = { add_political_power = 850}							
+		}
+	}
+
+	focus = {
+		id = HUL_176
+		icon = GFX_generic_question_of_orthodox_church
+		cost = 10
+
+		prerequisite = { focus = HUL_175 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_175
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 300
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = HUL_177
+		icon = GFX_goal_oppose_patriarch
+		cost = 10
+
+		prerequisite = { focus = HUL_176 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_176
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_guardians_of_the_one_nature
+		}
+	}
+
+	focus = {
+		id = HUL_178
+		icon = GFX_goal_orthodox_state
+		cost = 10
+
+		prerequisite = { focus = HUL_164 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_164
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}				
+		}
+	}	
+
+	focus = {
+		id = HUL_179
+		icon = GFX_goal_orthodox_state
+		cost = 10
+
+		prerequisite = { focus = HUL_164 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_164
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}				
+		}
+	}	
+
+	focus = {
+		id = HUL_180
+		icon = GFX_goal_pravoslav
+		cost = 10
+
+		prerequisite = { focus = HUL_178 }
+		prerequisite = { focus = HUL_179 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_164
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = MSK_orthodox_spirit
+		}
+	}	
+
+	focus = {
+		id = HUL_181
+		icon = GFX_goal_tax_church
+		cost = 10
+
+		prerequisite = { focus = HUL_180 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_180
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			random_owned_controlled_state = {
+				add_resource = {
+					type = aluminium
+					amount = 2
+				}
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_182
+		icon = GFX_goal_tax_church
+		cost = 10
+
+		prerequisite = { focus = HUL_180 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_180
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			random_owned_controlled_state = {
+				add_resource = {
+					type = aluminium
+					amount = 2
+				}
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_183
+		icon = GFX_NCN_Mormon_Book
+		cost = 10
+
+		prerequisite = { focus = HUL_181 }
+		prerequisite = { focus = HUL_182 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_180
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = TVE_orthodox_clergy
+		}
+	}	
+
+	focus = {
+		id = HUL_184
+		icon = GFX_goal_orthodox_church
+		cost = 10
+
+
+		prerequisite = { focus = HUL_183 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_183
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_stability = 0.1
+			add_ideas = NOV_orthodox_ascendancy			
+		}
+	}	
+
+	focus = {
+		id = HUL_185
+		icon = GFX_focus_generic_support_the_left_right
+		cost = 10
+
+		prerequisite = { focus = HUL_172 focus = HUL_177 focus = HUL_184 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_177
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = { holy_army_idea }
+		}
+	}
+
+	focus = {
+		id = HUL_186
+		icon = GFX_goal_tengri
+		cost = 10
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				factor = 50
+				has_idea = tengri 
+			}
+		}
+
+		prerequisite = { focus = HUL_161 }
+		x = -4
+		y = 1
+		relative_position_id = HUL_161
+		mutually_exclusive = { focus = HUL_194 focus = HUL_195 focus = HUL_196 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = tengri }}
+				add_ideas = tengri
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_187
+		icon = GFX_r56_goal_generic_citizens
+		cost = 10
+
+		prerequisite = { focus = HUL_186 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_186
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}									
+		}
+	}
+
+	focus = {
+		id = HUL_188
+		icon = GFX_r56_goal_generic_citizens
+		cost = 10
+
+		prerequisite = { focus = HUL_186 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_186
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}									
+		}
+	}
+
+	focus = {
+		id = HUL_189
+		icon = GFX_r56_goal_generic_citizens
+		cost = 10
+
+		prerequisite = { focus = HUL_187 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_187
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}									
+		}
+	}
+
+	focus = {
+		id = HUL_190
+		icon = GFX_r56_goal_generic_citizens
+		cost = 10
+
+		prerequisite = { focus = HUL_188 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_188
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_manpower = 75000
+			}									
+		}
+	}
+
+	focus = {
+		id = HUL_191
+		icon = GFX_goal_cossack_riders
+		cost = 10
+
+		prerequisite = { focus = HUL_189 }
+		prerequisite = { focus = HUL_190 }
+		x = 0
+		y = 3
+		relative_position_id = HUL_186
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.5
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = HUL_192
+		icon = GFX_focus_QIN_horse
+		cost = 10
+
+		prerequisite = { focus = HUL_191 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_191
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_tengri_sky_favored_riders
+		}
+	}
+
+	focus = {
+		id = HUL_193
+		icon = GFX_zkr_investitsii_v_nauku
+		cost = 10
+
+		prerequisite = { focus = HUL_192 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_192
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = HUL_194
+		icon = GFX_goal_buddism
+		cost = 10
+
+		prerequisite = { focus = HUL_161 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_161
+		mutually_exclusive = { focus = HUL_186 focus = HUL_195 focus = HUL_196 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = buddism }}
+				add_ideas = buddism
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_195
+		icon = GFX_goal_confucii
+		cost = 10
+
+		prerequisite = { focus = HUL_161 }
+		x = 4
+		y = 1
+		relative_position_id = HUL_161
+		mutually_exclusive = { focus = HUL_186 focus = HUL_194 focus = HUL_196 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = confucianism }}
+				add_ideas = confucianism
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_196
+		icon = GFX_goal_daosism
+		cost = 10
+
+		prerequisite = { focus = HUL_161 }
+		x = 8
+		y = 1
+		relative_position_id = HUL_161
+		mutually_exclusive = { focus = HUL_186 focus = HUL_194 focus = HUL_195 }
+
+		available_if_capitulated = yes
+		completion_reward = { 
+			if = {
+				limit = { NOT = { has_idea = daoism }}
+				add_ideas = daoism
+			}
+			else = {
+				add_political_power = 200
+			}								
+		}
+	}
+
+	focus = {
+		id = HUL_197
+		icon = GFX_focus_buddhism
+		cost = 10
+
+		prerequisite = { focus = HUL_194 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_194
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JOP_buddhist_teachings
+		}
+	}
+
+	focus = {
+		id = HUL_198
+		icon = GFX_focus_militant_buddhism
+		cost = 10
+
+		prerequisite = { focus = HUL_197 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_197
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JOP_zen_discipline
+		}
+	}
+
+	focus = {
+		id = HUL_199
+		icon = GFX_generic_our_vision_of_society
+		cost = 10
+
+		prerequisite = { focus = HUL_198 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_198
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}				
+		}
+	}
+
+	focus = {
+		id = HUL_200
+		icon = GFX_generic_our_vision_of_society
+		cost = 10
+
+		prerequisite = { focus = HUL_198 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_198
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}				
+				add_manpower = 75000
+			}				
+		}
+	}
+
+	focus = {
+		id = HUL_201
+		icon = GFX_ROC_three_principles
+		cost = 10
+
+		prerequisite = { focus = HUL_199 }
+		prerequisite = { focus = HUL_200 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_198
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = HUL_202
+		icon = GFX_focus_confucian_idol
+		cost = 10
+
+		prerequisite = { focus = HUL_195 }
+		x = -1
+		y = 1
+		relative_position_id = HUL_195
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_tradition_1 }
+				add_ideas = idea_tradition_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_tradition_2 }
+				add_ideas = idea_tradition_3
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_3 }
+				add_ideas = idea_tradition_4
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_4 }
+				add_ideas = idea_tradition_5
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_5 }
+				add_ideas = idea_tradition_6
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_6 }
+				add_ideas = idea_tradition_7
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_7 }
+				add_ideas = idea_tradition_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_203
+		icon = GFX_focus_confucian_idol
+		cost = 10
+
+		prerequisite = { focus = HUL_195 }
+		x = 1
+		y = 1
+		relative_position_id = HUL_195
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = idea_tradition_1 }
+				add_ideas = idea_tradition_2
+			}			
+			else_if = {
+				limit = { has_idea = idea_tradition_2 }
+				add_ideas = idea_tradition_3
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_3 }
+				add_ideas = idea_tradition_4
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_4 }
+				add_ideas = idea_tradition_5
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_5 }
+				add_ideas = idea_tradition_6
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_6 }
+				add_ideas = idea_tradition_7
+			}
+			else_if = {
+				limit = { has_idea = idea_tradition_7 }
+				add_ideas = idea_tradition_8
+			}		
+			else = { add_political_power = 450}					
+		}
+	}
+
+	focus = {
+		id = HUL_204
+		icon = GFX_focus_confucian_mandate_of_order
+		cost = 10
+
+		prerequisite = { focus = HUL_202 }
+		prerequisite = { focus = HUL_203 }
+		x = 0
+		y = 2
+		relative_position_id = HUL_195
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_confucian_mandate_of_order
+		}
+	}
+
+	focus = {
+		id = HUL_205
+		icon = GFX_focus_taoist_way_of_balance
+		cost = 10
+
+		prerequisite = { focus = HUL_196 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_196
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = JNX_taoist_way_of_balance
+		}
+	}
+
+	focus = {
+		id = HUL_206
+		icon = GFX_JAP_Sakura_Tree
+		cost = 10
+
+		prerequisite = { focus = HUL_205 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_205
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = library_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { library > 0 }
+					}
+				}
+			}
+		}		
+
+		completion_reward = {
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { library > 0 }
+				}					
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = library level = 1 instant_build = yes }
+			}	
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { library > 0 }
+				}				
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = library level = 1 instant_build = yes }
+			}
+			random_owned_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { library > 0 }
+				}					
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = library level = 1 instant_build = yes }
+			}								
+		}
+	}	
+
+	focus = {
+		id = HUL_207
+		icon = GFX_BLD_First_Bilodyan_University
+		cost = 10
+
+		prerequisite = { focus = HUL_204 }
+		prerequisite = { focus = HUL_206 }
+		x = 2
+		y = 1
+		relative_position_id = HUL_204
+
+		available_if_capitulated = yes
+		bypass = {
+			custom_trigger_tooltip = {
+				tooltip = archives_effort_tt
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT		
+						is_controlled_by = ROOT			
+						NOT = { archives > 0 }
+					}
+				}
+			}
+		}
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_fully_controlled_by = ROOT
+					NOT = { archives > 0 }
+				}						
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = archives
+					level = 1
+					instant_build = yes
+				}
+			}
+		}	
+	}
+
+	focus = {
+		id = HUL_208
+		icon = GFX_focus_open_market
+		cost = 10
+
+		prerequisite = { focus = HUL_207 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_207
+
+		available_if_capitulated = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}					
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}			
+			}
+		}
+	}
+
+
+	focus = {
+		id = HUL_209
+		icon = GFX_goal_ikhwan_target
+		cost = 10
+
+		available = { has_completed_focus = HUL_124 }
+
+		prerequisite = { focus = HUL_109 }
+		x = -5
+		y = 1
+		relative_position_id = HUL_109
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = {
+					ISI = {
+						has_full_control_of_state = 963
+						is_puppet_of = HUL
+					}
+				}
+				annex_country = {
+					target = ISI
+					transfer_troops = yes
+				}				
+			}
+			if = {
+				limit = { 
+					has_dlc = "La Resistance" 
+					OR = {
+						has_full_control_of_state = 963
+						ISI = {
+							has_full_control_of_state = 963
+							is_puppet_of = HUL
+						}
+					}
+				}				
+				create_intelligence_agency = {
+					name = "Assassins Creed"
+					icon = GFX_intelligence_agency_logo_generic_2
+				}
+				upgrade_intelligence_agency = upgrade_interrogation_techniques
+				upgrade_intelligence_agency = upgrade_commando_training
+				set_country_flag = HUL_alamut_castle_restored_flag
+				963 = {
+					add_manpower = 300000
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dvorets
+						level = 1
+						instant_build = yes
+					}
+				}				
+			}
+			else_if = {
+				limit = {
+                    NOT = {  has_dlc = "La Resistance" }
+					OR = {
+						has_full_control_of_state = 963
+						ISI = {
+							has_full_control_of_state = 963
+							is_puppet_of = HUL
+						}
+					}					
+				}				
+				add_ideas = ISI_assassins_network
+			}
+            else_if = {
+				limit = {
+                    NOT = {  has_dlc = "La Resistance" }
+				}
+                add_tech_bonus = {
+                    name = electronics_bonus
+				    bonus = 1
+				    uses = 1
+				    category = electronics
+			    }
+            }	
+			else = {
+				custom_effect_tooltip = HUL_establish_alternative_spy_network_tt
+				create_intelligence_agency = {
+					name = "Persian Network"
+					icon = GFX_intelligence_agency_logo_per
+				}				
+			}			
+		}
+	}
+
+	focus = {
+		id = HUL_210
+		icon = GFX_FRA_create_a_native_security_council
+		cost = 5
+
+		prerequisite = { focus = HUL_209 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_209
+
+		available_if_capitulated = yes
+		completion_reward = {
+			set_rule = {
+				can_send_volunteers = yes
+			}
+			add_ideas = KRR_volunteer_army
+		}
+	}
+
+	focus = {
+		id = HUL_211
+		icon = GFX_generic_spy_agency_eye
+		cost = 7.2
+
+		prerequisite = { focus = HUL_210 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_210
+
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = KRR_imperial_intelligence_bureau
+		}
+	}
+
+	focus = {
+		id = HUL_212
+		icon = GFX_goal_PER_upgrade_spy_system
+		cost = 7.2
+
+		allow_branch = { has_dlc = "La Resistance" }
+
+		prerequisite = { focus = HUL_211 }
+		x = 0
+		y = 1
+		relative_position_id = HUL_211
+
+		available_if_capitulated = yes
+		completion_reward = {
+			if = {
+				limit = { 
+					has_dlc = "La Resistance" 
+					has_country_flag = HUL_alamut_castle_restored_flag
+				}
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Najm Ad-Din"
+					GFX = "gfx/leaders/ISI_Assassins/ISI_Najm_Ad_Din.dds"
+					traits = {
+						operative_seducer operative_safe_cracker operative_escape_artist operative_natural_orator
+					}
+					nationalities = { ISI HUL }
+				}
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Nadir Mahfouz"
+					GFX = "gfx/leaders/ISI_Assassins/operatives/ISI_Assassin_1.dds"
+					traits = {
+						operative_safe_cracker operative_escape_artist operative_natural_orator
+					}
+					nationalities = { ISI HUL }
+				}
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Hasaan Badour"
+					GFX = "gfx/leaders/ISI_Assassins/operatives/ISI_Assassin_2.dds"
+					traits = {
+						operative_seducer operative_safe_cracker operative_escape_artist
+					}
+					nationalities = { ISI HUL }
+				}				
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Hamza Al-Maroun"
+					GFX = "gfx/leaders/ISI_Assassins/operatives/ISI_Assassin_3.dds"
+					traits = {
+						operative_seducer operative_escape_artist operative_natural_orator
+					}
+					nationalities = { ISI HUL }
+				}
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Altair Ibn-La'Ahad"
+					GFX = "gfx/leaders/ISI_Assassins/operatives/ISI_Assassin_4.dds"
+					traits = {
+						operative_safe_cracker operative_escape_artist operative_infiltrator
+					}
+					nationalities = { ISI HUL }
+				}				
+			}	
+			if = {
+				limit = { 
+					has_dlc = "La Resistance" 
+				}
+				create_operative_leader = {
+					bypass_recruitment = no
+					name = "Faramarz Shahriar"
+					GFX = "gfx/leaders/HUL_Hulaguid/HUL_Faramarz_Shahriar.dds"
+					traits = {
+						operative_safe_cracker  operative_escape_artist operative_linguist
+					}
+					nationalities = { HUL }
+				}
+			}			
+		}
+	}
+}
