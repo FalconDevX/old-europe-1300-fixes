@@ -6108,8 +6108,7 @@ focus_tree = {
 		icon = GFX_BLD_First_Bilodyan_University
 		cost = 10
 
-		prerequisite = { focus = HUL_204 }
-		prerequisite = { focus = HUL_206 }
+		prerequisite = { focus = HUL_204 focus = HUL_206 }
 		x = 2
 		y = 1
 		relative_position_id = HUL_204
