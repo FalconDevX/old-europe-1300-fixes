@@ -29,6 +29,15 @@ Roads and wagons:
 - The wagons and bridges were made for this submod. The horse is based on the cavalry horse model from the game files.
 - New in v0.3 and not confirmed in game yet.
 
+Medieval names and icons (new in v0.4):
+
+- 615 country-specific WW2 equipment names in 27 countries now use the mod's medieval names.
+- 110 technology icons that showed tanks and modern weapons now use the mod's own icons.
+
+Trial fix:
+
+- **"Back" on the country list:** the button did nothing until a country was selected. The mod has only one scenario, which may be the cause, so v0.4 adds an identical second one, "Gathering Storm (same start)". Not confirmed to help yet.
+
 ## Known limits
 
 - The cause of crashes during peace conferences is not confirmed. The peace fixes remove script errors, but may not stop the crash.

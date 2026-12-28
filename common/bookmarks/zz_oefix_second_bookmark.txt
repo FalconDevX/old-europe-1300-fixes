@@ -1,0 +1,572 @@
+# Same start as the main mod's only bookmark. A second entry is meant to make Back work on the country list.
+bookmarks = {
+	bookmark = {
+		name = "OEFIX_BOOKMARK_NAME"
+		desc = "GATHERING_STORM_DESC"
+		date = 1300.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "GRE"
+
+		"GRE"={
+			history = "GRE_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				generic_1
+				generic_2
+				generic_3
+			}
+		}
+
+		"FRA"={
+			history = "FRA_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				FRA_1
+				FRA_2
+				FRA_3
+			}
+		}
+
+		"ENG"={
+			history = "ENG_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				ENG_1
+				ENG_2
+				ENG_3
+			}
+		}
+		"CZE"={
+			history = "CZE_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				CZE_1
+				CZE_2
+				CZE_3
+			}
+		}
+	
+		"CHH"={
+			history = "CHH_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				CHH_1
+				CHH_2
+				CHH_3
+			}
+		}
+
+		"MSK"={
+			history = "MSK_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				MSK_1
+				MSK_2
+				MSK_3
+			}
+		}
+
+		"TUR"={
+			history = "TUR_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				TUR_1
+				TUR_2
+				TUR_3
+			}
+		}
+
+		"---"={
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+
+		"LUX"={
+			minor = yes	
+			history = "LUX_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				generic_1
+				generic_2
+				generic_3
+			}
+		}
+
+		"BRN"={
+			minor = yes
+			history = "BRN_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				BRN_1
+				BRN_43
+				BRN_44
+			}
+		}
+
+		"BAV"={
+			minor = yes
+			history = "BAV_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				BAV_1
+				BAV_2
+				BAV_3
+			}
+		}
+
+		"AUS"={
+			minor = yes
+			history = "AUS_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				AUS_47
+				AUS_48
+				AUS_49
+			}
+		}
+
+		"TVT"={
+			minor = yes
+			history = "TVT_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				TVT_1
+				TVT_2
+				TVT_3
+			}
+		}
+
+		"HUN"={
+			minor = yes			
+			history = "HUN_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				HUN_1
+				HUN_4
+				HUN_52
+			}
+		}
+
+		"POL"={
+			minor = yes			
+			history = "POL_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				POL_1
+				POL_2
+				POL_3
+			}
+		}
+
+		"LIT"={
+			minor = yes			
+			history = "LIT_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				LIT_1
+				LIT_2
+				LIT_3
+			}
+		}
+
+		"SWE"={
+			minor = yes
+			history = "SWE_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				SWE_1
+				SWE_2
+				SWE_3
+			}
+		}
+
+		"NOR"={
+			minor = yes
+			history = "NOR_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				NOR_1
+				NOR_2
+				NOR_3
+			}
+		}
+
+		"SAM"={
+			minor = yes
+			history = "SAM_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				SAM_1
+				SAM_2
+				SAM_3
+			}
+		}
+
+		"ARG"={
+			minor = yes
+			history = "ARG_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				ARG_1
+				ARG_80
+				ARG_31
+			}
+		}
+
+		"VEN"={
+			minor = yes
+			history = "VEN_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				VEN_1A
+				VEN_4
+				VEN_5
+			}
+		}
+
+		"SPR"={
+			minor = yes
+			history = "SPR_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				SPR_1
+				SPR_2
+				SPR_3
+			}
+		}
+
+		"BHT"={
+			minor = yes
+			history = "BHT_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				BHT_1
+				BHT_2
+				BHT_3
+			}
+		}
+
+		"NOV"={
+			minor = yes
+			history = "NOV_GATHERING_STORM_DESC"
+			ideology = democratic
+			ideas = {
+				
+			}
+			focuses = {
+				NOV_1
+				NOV_2
+				NOV_3
+			}
+		}
+
+		"TVE"={
+			minor = yes
+			history = "TVE_GATHERING_STORM_DESC"
+			ideology = democratic
+			ideas = {
+				
+			}
+			focuses = {
+				TVE_1
+				TVE_2
+				TVE_3
+			}
+		}
+
+		"KIE"={
+			minor = yes
+			history = "KIE_GATHERING_STORM_DESC"
+			ideology = democratic
+			ideas = {
+				
+			}
+			focuses = {
+				KIE_1
+				KIE_2
+				KIE_3
+			}
+		}
+
+		"KON"={
+			minor = yes
+			history = "KON_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				KON_10
+				KON_11
+				KON_55
+			}
+		}		
+
+		"EGY"={
+			minor = yes
+			history = "EGY_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				EGY_1
+				EGY_2
+				EGY_3
+			}
+		}
+
+		"HUL"={
+			minor = yes
+			history = "HUL_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				HUL_1
+				HUL_2
+				HUL_3
+			}
+		}
+
+		"ISI"={
+			minor = yes
+			history = "ISI_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				ISI_1
+				ISI_8
+				ISI_56
+			}
+		}
+
+		"SAU"={
+			minor = yes
+			history = "SAU_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				SAU_2
+				SAU_3
+				SAU_4
+			}
+		}		
+
+		"KAZ"={
+			minor = yes			
+			history = "KAZ_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				KAZ_1
+				KAZ_2
+				KAZ_3
+			}
+		}
+
+		"KWZ"={
+			minor = yes			
+			history = "KWZ_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				KWZ_2
+				KWZ_3
+				KWZ_4
+			}
+		}		
+
+		"JNX"={
+			minor = yes
+			history = "JNX_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				JNX_1
+				JNX_8
+				JNX_18
+			}
+		}		
+
+		"KRR"={
+			minor = yes
+			history = "KRR_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				KRR_1
+				KRR_2
+				KRR_3
+			}
+		}
+
+		"JOP"={
+			minor = yes
+			history = "JOP_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				japan_military_shared_focus
+				japan_military_shared_focus_2
+				japan_military_shared_focus_3
+			}
+		}
+
+		"RUK"={
+			minor = yes
+			history = "RUK_GATHERING_STORM_DESC"
+			ideology = neutrality
+			ideas = {
+				
+			}
+			focuses = {
+				RUK_1
+				RUK_8
+				RUK_18
+			}
+		}
+
+		"MLE"={
+			minor = yes
+			history = "MLE_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				MLE_1
+				MLE_2
+				MLE_3
+			}
+		}		
+		
+		"TNG"={
+			minor = yes
+			history = "TNG_GATHERING_STORM_DESC"
+			ideology = communism
+			ideas = {
+				
+			}
+			focuses = {
+				TNG_1
+				TNG_2
+				TNG_3
+			}
+		}
+
+		"APA"={
+			minor = yes
+			history = "APA_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				APA_1
+				APA_2
+				APA_3
+			}
+		}
+
+		"AZT"={
+			minor = yes
+			history = "AZT_GATHERING_STORM_DESC"
+			ideology = fascism
+			ideas = {
+				
+			}
+			focuses = {
+				AZT_1
+				AZT_2
+				AZT_3
+			}
+		}
+		
+		
+		effect = {
+			randomize_weather = 22345 # <- Obligatory in every bookmark !
+			#123 = { rain_light = yes }
+		}
+	}
+}

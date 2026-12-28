@@ -4,3 +4,4 @@
  RULE_OEFIX_REDUCED_DESC:0 "The income penalty from Maintaining the economy is halved for every country."
  RULE_OEFIX_FULL:0 "Full"
  RULE_OEFIX_FULL_DESC:0 "The income penalty works as in Dikk Society: Old Europe 1300."
+ OEFIX_BOOKMARK_NAME:0 "Gathering Storm (same start)"
