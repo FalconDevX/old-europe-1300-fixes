@@ -124,111 +124,111 @@ on_actions = {
 		} 
 	}
 	####Eco index
+	# on_weekly already runs once per country, so no every_country loop is needed here
 	
 	on_weekly = {
 		effect = {
-			every_country = {
-				set_temp_variable = { tempeco = num_of_factories }
-				multiply_temp_variable = { tempeco = 120 }
-				
-				
-				
-				divide_temp_variable = { tempeco = num_controlled_states}
-				
-				set_temp_variable = { tempeco2 = product_masters_value }
-				add_to_temp_variable = { tempeco2 = resource@steel }
-				add_to_temp_variable = { tempeco2 = resource@oil }
-				add_to_temp_variable = { tempeco2 = resource@rubber }
-				add_to_temp_variable = { tempeco2 = resource@aluminium }
-				add_to_temp_variable = { tempeco2 = resource@chromium }
-				add_to_temp_variable = { tempeco2 = resource@tungsten }
-				add_to_temp_variable = { tempeco2 = party_popularity@democratic }
-				divide_temp_variable = { tempeco2 = 2.5}
-				
-				add_to_temp_variable = { tempeco = tempeco2 }
-				
-				add_to_temp_variable = { tempeco = soslovia_gor }
-				add_to_temp_variable = { tempeco = soslovia_rem }
-				add_to_temp_variable = { tempeco = soslovia_kre }
-				add_to_temp_variable = { tempeco = soslovia_duh }
-				add_to_temp_variable = { tempeco = soslovia_dvor }
-				add_to_temp_variable = { tempeco = num_controlled_states }
-				multiply_temp_variable = { tempeco = stability }
-				add_to_temp_variable = { tempeco = torgnaval_value }
-				multiply_temp_variable = { tempeco = 1.1 }
+			set_temp_variable = { tempeco = num_of_factories }
+			multiply_temp_variable = { tempeco = 120 }
 			
-				set_variable = {index_eco = tempeco}
-				round_variable = index_eco
-				clamp_variable = {
-					var = index_eco
-					min = 10
-					max = 100000
-				}
+			
+			
+			if = {
+				limit = { check_variable = { num_controlled_states > 0 } }
+				divide_temp_variable = { tempeco = num_controlled_states}
+			}
+			
+			set_temp_variable = { tempeco2 = product_masters_value }
+			add_to_temp_variable = { tempeco2 = resource@steel }
+			add_to_temp_variable = { tempeco2 = resource@oil }
+			add_to_temp_variable = { tempeco2 = resource@rubber }
+			add_to_temp_variable = { tempeco2 = resource@aluminium }
+			add_to_temp_variable = { tempeco2 = resource@chromium }
+			add_to_temp_variable = { tempeco2 = resource@tungsten }
+			add_to_temp_variable = { tempeco2 = party_popularity@democratic }
+			divide_temp_variable = { tempeco2 = 2.5}
+			
+			add_to_temp_variable = { tempeco = tempeco2 }
+			
+			add_to_temp_variable = { tempeco = soslovia_gor }
+			add_to_temp_variable = { tempeco = soslovia_rem }
+			add_to_temp_variable = { tempeco = soslovia_kre }
+			add_to_temp_variable = { tempeco = soslovia_duh }
+			add_to_temp_variable = { tempeco = soslovia_dvor }
+			add_to_temp_variable = { tempeco = num_controlled_states }
+			multiply_temp_variable = { tempeco = stability }
+			add_to_temp_variable = { tempeco = torgnaval_value }
+			multiply_temp_variable = { tempeco = 1.1 }
+		
+			set_variable = {index_eco = tempeco}
+			round_variable = index_eco
+			clamp_variable = {
+				var = index_eco
+				min = 10
+				max = 100000
 			}
 		}
 	}
 	on_weekly = {
 		effect = {
-			every_country = {
-				set_temp_variable = { tempeco2 = index_eco }
+			set_temp_variable = { tempeco2 = index_eco }
 
-				set_temp_variable = { temp_states = num_controlled_states }
-				divide_temp_variable = { temp_states = 4 }
+			set_temp_variable = { temp_states = num_controlled_states }
+			divide_temp_variable = { temp_states = 4 }
 
-				multiply_temp_variable = { tempeco2 = temp_states }
+			multiply_temp_variable = { tempeco2 = temp_states }
 
-				divide_temp_variable = { tempeco2 = 1000 }
+			divide_temp_variable = { tempeco2 = 1000 }
 
-				# Administration efficiency (reduces economy maintenance)
-				if = {
-					limit = { has_idea = idea_administration_1 }
-					multiply_temp_variable = { tempeco2 = 1.00 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_2 }
-					multiply_temp_variable = { tempeco2 = 0.98 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_3 }
-					multiply_temp_variable = { tempeco2 = 0.96 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_4 }
-					multiply_temp_variable = { tempeco2 = 0.94 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_5 }
-					multiply_temp_variable = { tempeco2 = 0.92 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_6 }
-					multiply_temp_variable = { tempeco2 = 0.90 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_7 }
-					multiply_temp_variable = { tempeco2 = 0.88 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_8 }
-					multiply_temp_variable = { tempeco2 = 0.86 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_9 }
-					multiply_temp_variable = { tempeco2 = 0.84 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_10 }
-					multiply_temp_variable = { tempeco2 = 0.82 }
-				}
-				else_if = {
-					limit = { has_idea = idea_administration_11 }
-					multiply_temp_variable = { tempeco2 = 0.80 }
-				}
-
-				multiply_temp_variable = { tempeco2 = -1 }
-
-				set_variable = { ecotraty_bonus = tempeco2 }
+			# Administration efficiency (reduces economy maintenance)
+			if = {
+				limit = { has_idea = idea_administration_1 }
+				multiply_temp_variable = { tempeco2 = 1.00 }
 			}
+			else_if = {
+				limit = { has_idea = idea_administration_2 }
+				multiply_temp_variable = { tempeco2 = 0.98 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_3 }
+				multiply_temp_variable = { tempeco2 = 0.96 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_4 }
+				multiply_temp_variable = { tempeco2 = 0.94 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_5 }
+				multiply_temp_variable = { tempeco2 = 0.92 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_6 }
+				multiply_temp_variable = { tempeco2 = 0.90 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_7 }
+				multiply_temp_variable = { tempeco2 = 0.88 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_8 }
+				multiply_temp_variable = { tempeco2 = 0.86 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_9 }
+				multiply_temp_variable = { tempeco2 = 0.84 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_10 }
+				multiply_temp_variable = { tempeco2 = 0.82 }
+			}
+			else_if = {
+				limit = { has_idea = idea_administration_11 }
+				multiply_temp_variable = { tempeco2 = 0.80 }
+			}
+
+			multiply_temp_variable = { tempeco2 = -1 }
+
+			set_variable = { ecotraty_bonus = tempeco2 }
 		}
 	}
 	on_weekly = {

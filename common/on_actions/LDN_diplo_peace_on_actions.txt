@@ -7,7 +7,8 @@ on_actions = {
 	
 	on_daily = {
 		effect = {
-			every_country = {
+			# on_daily already runs once per country
+			if = {
 				limit = {
 					has_war = yes
 					NOT = { has_country_flag = war_exhaustion_active }
