@@ -23,11 +23,11 @@ Portraits:
 
 - 30 rulers use historical paintings, miniatures, prints and sculptures instead of the generated portraits. Sources and licences are in [PORTRAITS.md](PORTRAITS.md).
 
-Roads and wagons (added after v0.2, not in a release yet):
+Roads and wagons:
 
 - Railways look like roads, trains are horse-drawn wagons, and railway bridges have new 3D models. Icons and English names match. Game mechanics are unchanged.
 - The wagons and bridges were made for this submod. The horse is based on the cavalry horse model from the game files.
-- Not confirmed stable in game yet.
+- New in v0.3 and not confirmed in game yet.
 
 ## Known limits
 
