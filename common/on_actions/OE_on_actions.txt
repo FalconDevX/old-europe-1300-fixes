@@ -384,31 +384,30 @@ on_actions = {
 	}
 	on_daily = {
 		effect = {
-			every_country = {
-				limit = {
-					has_idea = hre_status_emperor
-				}
-				save_event_target_as = imperator
-			}
-			every_country = {
-				limit = {
-					has_idea = hre_status_in_war
-				}
-				save_event_target_as = vne_hre_napal
-			}
+			# Only the emperor needs to run this, not every country
 			if = {
 				limit = {
-					AND = {
-						country_exists = event_target:imperator
-						country_exists = event_target:vne_hre_napal 
-						event_target:imperator = { has_war = no }
-						event_target:vne_hre_napal = { is_puppet = no } 
-					}
+					has_idea = hre_status_emperor
+					has_war = no
 				}
-				event_target:imperator = {
-					declare_war_on = {
-						target = event_target:vne_hre_napal
-						type = annex_everything
+				random_other_country = {
+					limit = {
+						has_idea = hre_status_in_war
+						is_puppet = no
+						# The idea can be a day out of date, so check the war is still on
+						any_enemy_country = {
+							OR = {
+								has_idea = hre_status_participant
+								has_idea = hre_status_elector
+							}
+						}
+					}
+					save_event_target_as = vne_hre_napal
+					ROOT = {
+						declare_war_on = {
+							target = event_target:vne_hre_napal
+							type = annex_everything
+						}
 					}
 				}
 			}
@@ -445,8 +444,9 @@ on_actions = {
 			}
 			if = {
 				limit = {
-					any_country = {
-						NOT = {
+					# "no HRE member is at war with us", not "some country is not"
+					NOT = {
+						any_country = {
 							has_war_with = ROOT
 							OR = {
 								has_idea = hre_status_participant
@@ -454,7 +454,6 @@ on_actions = {
 								has_idea = hre_status_emperor
 							}
 						}
-
 					}
 					has_idea = hre_status_in_war
 				}
