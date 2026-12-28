@@ -1,0 +1,16 @@
+oefix_maintenance_rule = {
+	name = "RULE_OEFIX_MAINTENANCE"
+	group = "RULE_GROUP_GAMEPLAY"
+	icon = "GFX_release_nations"
+
+	default = {
+		name = OEFIX_REDUCED
+		text = "RULE_OEFIX_REDUCED"
+		desc = "RULE_OEFIX_REDUCED_DESC"
+	}
+	option = {
+		name = OEFIX_FULL
+		text = "RULE_OEFIX_FULL"
+		desc = "RULE_OEFIX_FULL_DESC"
+	}
+}

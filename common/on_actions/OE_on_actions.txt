@@ -226,6 +226,17 @@ on_actions = {
 				multiply_temp_variable = { tempeco2 = 0.80 }
 			}
 
+			# Game rule: reduced maintenance
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = oefix_maintenance_rule
+						option = OEFIX_REDUCED
+					}
+				}
+				multiply_temp_variable = { tempeco2 = 0.5 }
+			}
+
 			multiply_temp_variable = { tempeco2 = -1 }
 
 			set_variable = { ecotraty_bonus = tempeco2 }
