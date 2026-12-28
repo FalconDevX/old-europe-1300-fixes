@@ -755,7 +755,7 @@ on_actions = {
 
 				else_if = {
 					limit = {
-						# One generous budget is enough, as in the original Old Europe 1300
+						# One generous budget is enough (the original Old Europe 1300 did the same, minus the army budget)
 						OR = {
 							check_variable = { A > 80 }
 							check_variable = { A2 > 80 }
