@@ -402,6 +402,8 @@ execute_peace_deal = {
 		# Full puppet
 		every_country = {
 			limit = {
+				# all_of is true for an empty list, which would puppet governments in exile
+				any_owned_state = { always = yes }
 				all_of = {
 					array = owned_states
 					is_in_array = {

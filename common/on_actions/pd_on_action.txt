@@ -96,6 +96,8 @@ on_actions = {
 			every_country = {
 				limit = {
 					has_war_with = FROM
+					# No armies in the state means nothing to share out (and a division by zero)
+					check_variable = { tot_pts > 0 }
 				}
 				set_temp_variable = { pts = num_armies_in_state@FROM.FROM }
 				divide_temp_variable = { pts = tot_pts }

@@ -48,6 +48,8 @@ LDN_war_exhaustion_limit = {
 		}
 		set_variable = { limit_war_exhaustion = war_exhaustion_limit_base }
 		round_variable = limit_war_exhaustion
+		# war_exhaustion is divided by this later
+		clamp_variable = { var = limit_war_exhaustion min = 1 }
 	}
 }
 
